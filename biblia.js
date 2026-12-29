@@ -63,6 +63,9 @@ function isJesusVerse(bookName,chapter,verse){const ranges=jesusPassages[bookNam
 // Falas diretas atribuídas a Deus no Antigo Testamento (Clear Bible / FCBH).
 const godPassages={
 "Daniel:4":[[31,32]],
+"Daniel:9":[[22,23]],
+"Daniel:10":[[11,14],[20,21]],
+"Daniel:12":[[1,4]],
 "Gênesis:1":[[3,3],[6,6],[9,9],[11,11],[14,14],[20,20],[22,22],[24,24],[26,26],[28,29]],
 "Gênesis:2":[[16,16],[18,18]],
 "Gênesis:3":[[9,9],[11,11],[13,14],[16,17],[22,22]],
