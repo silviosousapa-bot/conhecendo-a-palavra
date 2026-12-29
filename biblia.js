@@ -13,6 +13,30 @@ const previousChapterBottom=document.querySelector("#previousChapterBottom");
 const nextChapterBottom=document.querySelector("#nextChapterBottom");
 let requestNumber=0;
 const chapterCache=new Map();
+const BIBLE_PROGRESS_KEY="conhecendo-palavra-bible-progress-v1";
+let verseObserver=null;
+let restoringProgress=false;
+function readBibleProgress(){try{return JSON.parse(localStorage.getItem(BIBLE_PROGRESS_KEY)||"null");}catch{return null;}}
+function saveBibleProgress(book=bookSelect.value,chapter=Number(chapterSelect.value),verse=1){try{localStorage.setItem(BIBLE_PROGRESS_KEY,JSON.stringify({book,chapter,verse}));}catch{}}
+function observeReadingProgress(){
+ if(verseObserver)verseObserver.disconnect();
+ if(!("IntersectionObserver" in window))return;
+ let visible=[];
+ verseObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   const n=Number(entry.target.dataset.verse);
+   if(entry.isIntersecting){visible=visible.filter(x=>x!==n);visible.push(n);}
+   else visible=visible.filter(x=>x!==n);
+  });
+  if(visible.length&&!restoringProgress)saveBibleProgress(bookSelect.value,Number(chapterSelect.value),Math.min(...visible));
+ },{root:null,rootMargin:"-12% 0px -72% 0px",threshold:0});
+ verseList.querySelectorAll(".bible-verse").forEach(p=>verseObserver.observe(p));
+}
+function restoreVersePosition(verse){
+ if(!Number.isFinite(verse)||verse<1)return;
+ const target=verseList.querySelector('[data-verse="'+verse+'"]');
+ if(target)target.scrollIntoView({block:"start",behavior:"auto"});
+}
 const famousPassages={
 "Gênesis:1":[[1,3]],"Gênesis:12":[[1,3]],"Êxodo:3":[[14,15]],"Deuteronômio:6":[[4,9]],"Josué:1":[[8,9]],
 "Salmos:1":[[1,6]],"Salmos:19":[[1,4]],"Salmos:23":[[1,6]],"Salmos:27":[[1,4]],"Salmos:34":[[1,8]],"Salmos:37":[[3,5]],"Salmos:46":[[1,3],[10,11]],"Salmos:51":[[10,12]],"Salmos:91":[[1,4],[9,11]],"Salmos:100":[[1,5]],"Salmos:119":[[9,11],[105,105]],"Salmos:121":[[1,8]],"Salmos:139":[[1,6],[13,14]],
@@ -66,6 +90,7 @@ async function loadChapter(){
   const fragment=document.createDocumentFragment();
   data.verses.forEach(item=>{
    const paragraph=document.createElement("p");
+   paragraph.dataset.verse=String(item.verse??"");
    const verseNumber=Number(item.verse);
    const classes=["bible-verse"];
    if(isFamousVerse(bookSelect.value,chapter,verseNumber))classes.push("famous-verse");
@@ -96,6 +121,23 @@ async function loadChapter(){
   clearTimeout(timeoutId);
  }
 }
-bookSelect.addEventListener("change",updateChapters);
-chapterSelect.addEventListener("change",loadChapter);
+bookSelect.addEventListener("change",()=>{
+ saveBibleProgress(bookSelect.value,1,1);
+ updateChapters();
+});
+chapterSelect.addEventListener("change",()=>{
+ saveBibleProgress(bookSelect.value,Number(chapterSelect.value),1);
+ loadChapter();
+});
+const savedProgress=readBibleProgress();
+if(savedProgress&&books.some(([name])=>name===savedProgress.book)){
+ bookSelect.value=savedProgress.book;
+ const savedBook=books.find(([name])=>name===savedProgress.book);
+ if(Number.isInteger(Number(savedProgress.chapter))&&Number(savedProgress.chapter)>=1&&Number(savedProgress.chapter)<=savedBook[1]){
+  restoringProgress=true;
+  chapterSelect.replaceChildren();
+  for(let i=1;i<=savedBook[1];i++){const option=document.createElement("option");option.value=String(i);option.textContent=String(i);chapterSelect.append(option);}
+  chapterSelect.value=String(savedProgress.chapter);
+ }
+}
 updateChapters();
