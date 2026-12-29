@@ -9,6 +9,8 @@ const readingStatus=document.querySelector("#readingStatus");
 const verseList=document.querySelector("#verseList");
 const previousChapterButton=document.querySelector("#previousChapter");
 const nextChapterButton=document.querySelector("#nextChapter");
+const previousChapterBottom=document.querySelector("#previousChapterBottom");
+const nextChapterBottom=document.querySelector("#nextChapterBottom");
 let requestNumber=0;
 books.forEach(([name])=>{const option=document.createElement("option");option.value=name;option.textContent=name;bookSelect.append(option);});
 function updateChapters(){
@@ -18,10 +20,12 @@ function updateChapters(){
  loadChapter();
 }
 function updateReference(){const text=bookSelect.value+" "+chapterSelect.value;title.textContent=text;reference.textContent=text;updateChapterButtons();}
-function updateChapterButtons(){const bookIndex=books.findIndex(([name])=>name===bookSelect.value);const chapter=Number(chapterSelect.value);previousChapterButton.disabled=bookIndex===0&&chapter===1;nextChapterButton.disabled=bookIndex===books.length-1&&chapter===books[bookIndex][1];}
+function updateChapterButtons(){const bookIndex=books.findIndex(([name])=>name===bookSelect.value);const chapter=Number(chapterSelect.value);const atFirst=bookIndex===0&&chapter===1;const atLast=bookIndex===books.length-1&&chapter===books[bookIndex][1];[previousChapterButton,previousChapterBottom].forEach(button=>button.disabled=atFirst);[nextChapterButton,nextChapterBottom].forEach(button=>button.disabled=atLast);}
 function moveChapter(direction){const bookIndex=books.findIndex(([name])=>name===bookSelect.value);let chapter=Number(chapterSelect.value)+direction;let nextBookIndex=bookIndex;if(chapter<1){if(bookIndex===0)return;nextBookIndex=bookIndex-1;chapter=books[nextBookIndex][1];}else if(chapter>books[bookIndex][1]){if(bookIndex===books.length-1)return;nextBookIndex=bookIndex+1;chapter=1;}if(nextBookIndex!==bookIndex){bookSelect.value=books[nextBookIndex][0];const selected=books[nextBookIndex];chapterSelect.replaceChildren();for(let i=1;i<=selected[1];i++){const option=document.createElement("option");option.value=String(i);option.textContent=String(i);chapterSelect.append(option);}}chapterSelect.value=String(chapter);loadChapter();window.scrollTo({top:document.querySelector(".reading-panel").offsetTop-90,behavior:"smooth"});}
 previousChapterButton.addEventListener("click",()=>moveChapter(-1));
 nextChapterButton.addEventListener("click",()=>moveChapter(1));
+previousChapterBottom.addEventListener("click",()=>moveChapter(-1));
+nextChapterBottom.addEventListener("click",()=>moveChapter(1));
 async function loadChapter(){
  const currentRequest=++requestNumber;
  const bookIndex=books.findIndex(([name])=>name===bookSelect.value)+1;
