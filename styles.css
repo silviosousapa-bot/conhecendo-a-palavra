@@ -153,3 +153,12 @@ footer{border-top:1px solid #c9a85c30}
 .quiz-level.active{border-color:#c9a85c;background:#f5f0e5;color:#795e2d}
 .quiz-level:focus-visible,.quiz-option:focus-visible,.quiz-reset:focus-visible{outline:3px solid #9ab5df;outline-offset:2px}
 @media(max-width:650px){.quiz-level{min-height:44px;flex:1;font-size:12px}}
+
+
+/* Resultado educativo do quiz */
+.quiz-result{margin:14px 0 0;padding:15px;border:1px solid #e1e6ef;border-radius:8px;background:#fff}
+.quiz-result[hidden]{display:none}
+.quiz-result-title{display:block;color:#263754;font:bold 15px Arial,sans-serif}
+.quiz-result-score{margin:8px 0;color:#795e2d;font:bold 13px Arial,sans-serif}
+.quiz-result-message,.quiz-result-reference{margin:6px 0 0;color:#566174;font:12px/1.75 Arial,sans-serif}
+@media(max-width:650px){.quiz-result{padding:14px}.quiz-result-message,.quiz-result-reference{font-size:13px;line-height:1.8}}
