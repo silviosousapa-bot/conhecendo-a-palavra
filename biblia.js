@@ -105,7 +105,15 @@ async function loadChapter(){
    fragment.append(paragraph);
   });
   verseList.append(fragment);
+  observeReadingProgress();
   readingStatus.textContent=data.verses.length+" versículos carregados.";
+  if(restoringProgress){
+   const saved=readBibleProgress();
+   if(saved&&saved.book===bookSelect.value&&Number(saved.chapter)===chapter){
+    requestAnimationFrame(()=>restoreVersePosition(Number(saved.verse)||1));
+   }
+   restoringProgress=false;
+  }
   preloadAdjacentChapters(bookIndex,chapter);
  }catch(error){
   if(currentRequest!==requestNumber)return;
