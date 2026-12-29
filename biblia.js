@@ -12,6 +12,10 @@ const nextChapterButton=document.querySelector("#nextChapter");
 const previousChapterBottom=document.querySelector("#previousChapterBottom");
 const nextChapterBottom=document.querySelector("#nextChapterBottom");
 let requestNumber=0;
+const chapterCache=new Map();
+function chapterUrl(bookIndex,chapter){return "https://api.getbible.net/v2/livre/"+bookIndex+"/"+chapter+".json";}
+async function getChapterData(bookIndex,chapter){const key=bookIndex+":"+chapter;if(chapterCache.has(key))return chapterCache.get(key);const response=await fetch(chapterUrl(bookIndex,chapter));if(!response.ok)throw new Error("Não foi possível consultar o capítulo (HTTP "+response.status+").");const data=await response.json();if(!data||!Array.isArray(data.verses)||data.verses.length===0)throw new Error("A fonte não retornou os versículos deste capítulo.");chapterCache.set(key,data);if(chapterCache.size>8)chapterCache.delete(chapterCache.keys().next().value);return data;}
+function preloadAdjacentChapters(bookIndex,chapter){const adjacent=[];if(chapter<books[bookIndex-1][1])adjacent.push([bookIndex,chapter+1]);else if(bookIndex<books.length)adjacent.push([bookIndex+1,1]);if(chapter>1)adjacent.push([bookIndex,chapter-1]);else if(bookIndex>1)adjacent.push([bookIndex-1,books[bookIndex-2][1]]);adjacent.forEach(([book,number])=>{const key=book+":"+number;if(!chapterCache.has(key))getChapterData(book,number).catch(()=>{});});}
 books.forEach(([name])=>{const option=document.createElement("option");option.value=name;option.textContent=name;bookSelect.append(option);});
 function updateChapters(){
  const selected=books.find(([name])=>name===bookSelect.value);
@@ -37,9 +41,7 @@ async function loadChapter(){
  const controller=new AbortController();
  const timeoutId=setTimeout(()=>controller.abort(),12000);
  try{
-  const response=await fetch("https://api.getbible.net/v2/livre/"+bookIndex+"/"+chapter+".json",{signal:controller.signal,cache:"no-cache"});
-  if(!response.ok)throw new Error("Não foi possível consultar o capítulo (HTTP "+response.status+").");
-  const data=await response.json();
+  const data=await getChapterData(bookIndex,chapter);
   if(currentRequest!==requestNumber)return;
   if(!data||!Array.isArray(data.verses)||data.verses.length===0)throw new Error("A fonte não retornou os versículos deste capítulo.");
   const fragment=document.createDocumentFragment();
@@ -56,6 +58,7 @@ async function loadChapter(){
   });
   verseList.append(fragment);
   readingStatus.textContent=data.verses.length+" versículos carregados.";
+  preloadAdjacentChapters(bookIndex,chapter);
  }catch(error){
   if(currentRequest!==requestNumber)return;
   const detail=error&&error.name==="AbortError"?"A fonte demorou mais de 12 segundos para responder.":(error&&error.message?error.message:"erro desconhecido");
