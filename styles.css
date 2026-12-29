@@ -106,3 +106,13 @@ footer{border-top:1px solid #c9a85c30}
 .story-learning h3:not(:first-child){margin-top:13px}
 .story-learning p{margin:0;color:#566174;font:12px/1.75 Arial,sans-serif}
 @media(max-width:650px){.story-learning{padding:15px}.story-learning p{font-size:13px;line-height:1.8}}
+
+
+/* Linha do tempo das histórias */
+.story-timeline{margin-top:16px;padding:16px;border-radius:8px;background:#f7f8fb;border:1px solid #e5e9f0}
+.story-timeline h3{margin:0 0 12px;color:#263754;font:bold 11px Arial,sans-serif;letter-spacing:.7px;text-transform:uppercase}
+.story-timeline-list{list-style:none;margin:0;padding:0 0 0 4px;counter-reset:timeline}
+.story-timeline-list li{position:relative;margin:0 0 10px;padding:0 0 0 25px;color:#566174;font:12px/1.65 Arial,sans-serif;counter-increment:timeline}
+.story-timeline-list li:last-child{margin-bottom:0}
+.story-timeline-list li:before{content:counter(timeline);position:absolute;left:0;top:0;display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#e8dfca;color:#795e2d;font:bold 9px Arial,sans-serif}
+@media(max-width:650px){.story-timeline{padding:15px}.story-timeline-list li{font-size:13px;line-height:1.75}}
