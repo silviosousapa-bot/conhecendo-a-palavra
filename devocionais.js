@@ -239,12 +239,33 @@ try { completedDays = new Set(JSON.parse(localStorage.getItem(progressKey) || "[
 const journeyPanel = document.createElement("section");
 journeyPanel.className = "devotional-journey";
 journeyPanel.setAttribute("aria-label", "Progresso da jornada de 30 dias");
-journeyPanel.innerHTML = `<h2>Jornada de 30 dias</h2><p id="journeyStatus"></p><div class="journey-track"><div class="journey-fill" id="journeyFill"></div></div><p class="journey-note">Leia no seu ritmo. Seu progresso fica salvo neste dispositivo.</p>`;
+journeyPanel.innerHTML = `<h2>Jornada de 30 dias</h2><p id="journeyStatus"></p><div class="journey-track"><div class="journey-fill" id="journeyFill"></div></div><p class="journey-note">Leia no seu ritmo. Seu progresso fica salvo neste dispositivo.</p><p class="journey-next" id="journeyNext"></p><button type="button" class="journey-resume" id="journeyResume">Continuar jornada</button>`;
 document.querySelector(".study-library").insertBefore(journeyPanel, document.querySelector(".study-search-label"));
 const journeyStatus = journeyPanel.querySelector("#journeyStatus");
 const journeyFill = journeyPanel.querySelector("#journeyFill");
+const journeyNext = journeyPanel.querySelector("#journeyNext");
+const journeyResume = journeyPanel.querySelector("#journeyResume");
 function saveProgress() { localStorage.setItem(progressKey, JSON.stringify([...completedDays])); }
-function updateProgress() { const n = completedDays.size; journeyStatus.textContent = `${n} de 30 dias concluídos`; journeyFill.style.width = `${n / 30 * 100}%`; }
+function updateProgress() {
+  const n = completedDays.size;
+  const nextDay = journeyDevotionals.find(item => !completedDays.has(item.day));
+  journeyStatus.textContent = `${n} de 30 dias concluídos`;
+  journeyFill.style.width = `${Math.min(n, 30) / 30 * 100}%`;
+  journeyNext.textContent = nextDay ? `Seu próximo passo: Dia ${nextDay.day} — ${nextDay.title}` : "Parabéns! Você concluiu os 30 dias da jornada.";
+  journeyResume.textContent = nextDay ? `Continuar no Dia ${nextDay.day}` : "Rever o Dia 1";
+  journeyResume.dataset.day = String(nextDay ? nextDay.day : 1);
+}
+journeyResume.addEventListener("click", () => {
+  activeFilter = "Todos";
+  search.value = "";
+  filterButtons.forEach(item => item.classList.toggle("active", item.dataset.filter === "Todos"));
+  renderDevotionals();
+  const target = list.querySelector(`details[data-day="${journeyResume.dataset.day}"]`);
+  if (target) {
+    target.open = true;
+    target.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+});
 let activeFilter = "Todos";
 
 function renderDevotionals() {
@@ -270,6 +291,8 @@ function renderDevotionals() {
     const article = document.createElement("article");
     article.className = "devotional-card";
     const details = document.createElement("details");
+    if (item.day) details.dataset.day = String(item.day);
+    if (item.day && !completedDays.has(item.day) && item.day === journeyDevotionals.find(day => !completedDays.has(day.day))?.day) article.classList.add("devotional-next");
     const summary = document.createElement("summary");
     const number = document.createElement("span");
     number.className = "study-number";
@@ -305,7 +328,7 @@ function renderDevotionals() {
       complete.type = "button"; complete.className = "journey-complete";
       const refreshButton = () => { complete.textContent = completedDays.has(item.day) ? "✓ Dia concluído — desfazer" : "Marcar dia como concluído"; complete.setAttribute("aria-pressed", String(completedDays.has(item.day))); };
       refreshButton();
-      complete.addEventListener("click", () => { if (completedDays.has(item.day)) completedDays.delete(item.day); else completedDays.add(item.day); saveProgress(); refreshButton(); updateProgress(); });
+      complete.addEventListener("click", () => { if (completedDays.has(item.day)) completedDays.delete(item.day); else completedDays.add(item.day); saveProgress(); refreshButton(); updateProgress(); renderDevotionals(); });
       body.append(complete);
     }
     details.append(body);
