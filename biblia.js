@@ -26,10 +26,7 @@ function updateChapters(){
 function updateReference(){const text=bookSelect.value+" "+chapterSelect.value;title.textContent=text;reference.textContent=text;updateChapterButtons();}
 function updateChapterButtons(){const bookIndex=books.findIndex(([name])=>name===bookSelect.value);const chapter=Number(chapterSelect.value);const atFirst=bookIndex===0&&chapter===1;const atLast=bookIndex===books.length-1&&chapter===books[bookIndex][1];[previousChapterButton,previousChapterBottom].forEach(button=>button.disabled=atFirst);[nextChapterButton,nextChapterBottom].forEach(button=>button.disabled=atLast);}
 function moveChapter(direction){const bookIndex=books.findIndex(([name])=>name===bookSelect.value);const currentChapter=Number(chapterSelect.value);let nextBookIndex=bookIndex;let nextChapter=currentChapter+direction;if(nextChapter<1){if(bookIndex===0)return;nextBookIndex=bookIndex-1;nextChapter=books[nextBookIndex][1];}else if(nextChapter>books[bookIndex][1]){if(bookIndex===books.length-1)return;nextBookIndex=bookIndex+1;nextChapter=1;}if(nextBookIndex!==bookIndex){bookSelect.value=books[nextBookIndex][0];const selected=books[nextBookIndex];chapterSelect.replaceChildren();for(let i=1;i<=selected[1];i++){const option=document.createElement("option");option.value=String(i);option.textContent=String(i);chapterSelect.append(option);}}chapterSelect.value=String(nextChapter);chapterSelect.dispatchEvent(new Event("change",{bubbles:true}));window.scrollTo({top:document.querySelector(".reading-panel").offsetTop-90,behavior:"smooth"});}
-previousChapterButton.addEventListener("click",()=>moveChapter(-1));
-nextChapterButton.addEventListener("click",()=>moveChapter(1));
-previousChapterBottom.addEventListener("click",()=>moveChapter(-1));
-nextChapterBottom.addEventListener("click",()=>moveChapter(1));
+document.addEventListener("click",event=>{const button=event.target.closest("#previousChapter, #nextChapter, #previousChapterBottom, #nextChapterBottom");if(!button||button.disabled)return;const direction=(button.id==="previousChapter"||button.id==="previousChapterBottom")?-1:1;moveChapter(direction);});
 async function loadChapter(){
  const currentRequest=++requestNumber;
  const bookIndex=books.findIndex(([name])=>name===bookSelect.value)+1;
