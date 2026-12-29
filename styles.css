@@ -98,3 +98,11 @@ footer{border-top:1px solid #c9a85c30}
 .story-number{flex:0 0 38px}
 .story-theme{max-width:100%;text-align:center}
 @media(max-width:390px){.story-card-top{justify-content:flex-start}.story-theme{margin-left:auto}}
+
+
+/* Bloco educativo das histórias */
+.story-learning{margin-top:15px;padding:15px 16px;background:#fffdf9;border:1px solid #eee7d8;border-radius:7px}
+.story-learning h3{margin:0 0 5px;color:#8a6d35;font:bold 10px Arial,sans-serif;letter-spacing:.8px;text-transform:uppercase}
+.story-learning h3:not(:first-child){margin-top:13px}
+.story-learning p{margin:0;color:#566174;font:12px/1.75 Arial,sans-serif}
+@media(max-width:650px){.story-learning{padding:15px}.story-learning p{font-size:13px;line-height:1.8}}
