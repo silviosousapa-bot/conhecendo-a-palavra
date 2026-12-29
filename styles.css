@@ -142,3 +142,6 @@ footer{border-top:1px solid #c9a85c30}
 .quiz-feedback{margin:9px 0 0;color:#4e5d70;font:12px/1.7 Arial,sans-serif}
 .quiz-result{margin:12px 0 0;padding:12px;border-radius:7px;background:#e9eef7;color:#263754;font:bold 13px Arial,sans-serif}
 @media(max-width:650px){.story-quiz{padding:14px}.quiz-option{min-height:46px;font-size:13px}.quiz-feedback{font-size:13px;line-height:1.8}}
+
+.quiz-reset{margin-top:12px;min-height:44px;padding:10px 15px;border:1px solid #c9a85c;border-radius:7px;background:#fff;color:#795e2d;font:bold 12px Arial,sans-serif;cursor:pointer}
+.quiz-reset[hidden]{display:none}
