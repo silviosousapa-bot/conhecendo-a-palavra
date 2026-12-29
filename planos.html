@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101d3a"><meta name="description" content="Planos de leitura bíblica de 7, 15, 30, 90 e 365 dias.">
+<title>Planos de Leitura | Conhecendo a Palavra</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.plans-wrap{max-width:1080px;margin:auto;padding:38px 20px 64px}.plans-intro{max-width:720px;margin:0 auto 28px;text-align:center}.plan-choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px}.plan-choice{display:block;width:100%;text-align:left;padding:20px;border:1px solid var(--line,#e5e1d8);background:#fff;color:inherit;cursor:pointer}.plan-choice[aria-pressed=true]{border:2px solid #a88a4d;background:#fffdf8}.plan-choice strong{display:block;font:700 19px Georgia,serif;margin:7px 0}.plan-choice span{font-size:12px;color:#687386}.plan-choice p{font-size:13px;line-height:1.6}.plan-panel{margin-top:24px;padding:22px;border:1px solid var(--line,#e5e1d8);border-radius:13px;background:#fff;box-shadow:var(--shadow-sm,0 5px 20px #17294d0c)}.plan-panel h2{font-family:Georgia,serif}.plan-progress{height:9px;background:#ece9e1;border-radius:9px;overflow:hidden}.plan-progress span{display:block;height:100%;background:#a88a4d;transition:width .2s}.plan-stats{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:#667085}.plan-day-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:20px}.plan-day{display:flex;align-items:flex-start;gap:10px;padding:13px;border:1px solid #e8e5de;border-radius:9px;background:#fff}.plan-day input{margin-top:4px;accent-color:#92733c}.plan-day.done{background:#f7f8f5;border-color:#cbd7c5}.plan-day strong{display:block;font-size:13px;margin-bottom:4px}.plan-day small{display:block;color:#667085;line-height:1.5}.plan-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.plan-actions button{border:1px solid #d9d5ca;background:#fff;border-radius:8px;padding:10px 14px;cursor:pointer;color:#1a2a49;font-weight:600}.plan-actions .danger{color:#8a3b35}.plan-note{font-size:12px;color:#6b7280;line-height:1.6;margin-top:18px}@media(max-width:620px){.plans-wrap{padding:28px 14px 48px}.plan-panel{padding:16px}.plan-choices{grid-template-columns:repeat(2,minmax(0,1fr))}.plan-choice{padding:14px}.plan-choice strong{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">✦</span><span><strong>Conhecendo a Palavra</strong><small>Conheça. Aprenda. Viva.</small></span></a><a class="back-link" href="index.html">← Voltar ao início</a></header>
+<main>
+<section class="study-hero"><span class="eyebrow">CAMINHE PELA PALAVRA</span><h1>Planos de leitura bíblica</h1><p>Escolha uma jornada, acompanhe as leituras e avance um dia de cada vez.</p></section>
+<section class="plans-wrap">
+<div class="plans-intro"><h2>Escolha seu ritmo</h2><p>Você pode começar por um plano curto ou seguir uma leitura panorâmica de toda a Bíblia.</p></div>
+<div class="plan-choices" id="planChoices" aria-label="Planos disponíveis"></div>
+<section class="plan-panel" id="planPanel" aria-live="polite"><p>Escolha um plano acima para visualizar as leituras.</p></section>
+<p class="plan-note">Seu progresso é salvo neste navegador e aparelho. Se limpar os dados do navegador ou trocar de dispositivo, o progresso poderá não estar disponível. As referências indicam os capítulos para leitura; consulte sua Bíblia para acompanhar o texto.</p>
+</section>
+</main>
+<footer><a class="footer-brand" href="index.html">✦ Conhecendo a Palavra</a><p>Conheça. Aprenda. Viva.</p><small>Projeto em desenvolvimento.</small></footer>
+<script src="planos.js"></script><script src="navigation.js"></script>
+</body></html>
