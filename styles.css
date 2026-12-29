@@ -116,3 +116,13 @@ footer{border-top:1px solid #c9a85c30}
 .story-timeline-list li:last-child{margin-bottom:0}
 .story-timeline-list li:before{content:counter(timeline);position:absolute;left:0;top:0;display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#e8dfca;color:#795e2d;font:bold 9px Arial,sans-serif}
 @media(max-width:650px){.story-timeline{padding:15px}.story-timeline-list li{font-size:13px;line-height:1.75}}
+
+
+/* Curiosidades bíblicas */
+.story-curiosities{margin-top:16px;padding:16px;border:1px solid #e9e2d3;border-radius:8px;background:#fff}
+.story-curiosities>h3{margin:0 0 12px;color:#8a6d35;font:bold 11px Arial,sans-serif;letter-spacing:.7px;text-transform:uppercase}
+.story-curiosity{padding:11px 0;border-top:1px solid #f0ece4}
+.story-curiosity:first-of-type{border-top:0;padding-top:0}
+.story-curiosity strong{display:block;margin-bottom:5px;color:#263754;font: bold 12px/1.5 Arial,sans-serif}
+.story-curiosity p{margin:0;color:#566174;font:12px/1.75 Arial,sans-serif}
+@media(max-width:650px){.story-curiosities{padding:15px}.story-curiosity p{font-size:13px;line-height:1.8}}
