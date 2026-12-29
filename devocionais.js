@@ -332,6 +332,7 @@ function renderDevotionals() {
       complete.addEventListener("click", () => { if (completedDays.has(item.day)) completedDays.delete(item.day); else completedDays.add(item.day); saveProgress(); refreshButton(); updateProgress(); renderDevotionals(); });
       body.append(complete);
     }
+    window.PalavraViva.addControls(body,{type:"Devocional",id:"devocional-"+(item.day?"dia-"+item.day:item.title.toLowerCase().replace(/[^a-z0-9]+/g,"-")),title:item.title,subtitle:item.reference,text:[item.reading,item.reflection,item.practice,item.prayer].join(" ")});
     details.append(body);
     article.append(details);
     list.append(article);
