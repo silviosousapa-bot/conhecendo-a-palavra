@@ -13,6 +13,8 @@ const previousChapterBottom=document.querySelector("#previousChapterBottom");
 const nextChapterBottom=document.querySelector("#nextChapterBottom");
 let requestNumber=0;
 const chapterCache=new Map();
+const famousPassages={"Salmos:23":[[1,6]],"João:3":[[16,16]],"Filipenses:4":[[13,13]],"Romanos:8":[[28,28]]};
+function isFamousVerse(bookName,chapter,verse){const ranges=famousPassages[bookName+":"+chapter]||[];return ranges.some(([start,end])=>verse>=start&&verse<=end);}
 function chapterUrl(bookIndex,chapter){return "https://api.getbible.net/v2/livre/"+bookIndex+"/"+chapter+".json";}
 async function getChapterData(bookIndex,chapter,signal){const key=bookIndex+":"+chapter;if(chapterCache.has(key))return chapterCache.get(key);const response=await fetch(chapterUrl(bookIndex,chapter),signal?{signal}:{});if(!response.ok)throw new Error("Não foi possível consultar o capítulo (HTTP "+response.status+").");const data=await response.json();if(!data||!Array.isArray(data.verses)||data.verses.length===0)throw new Error("A fonte não retornou os versículos deste capítulo.");chapterCache.set(key,data);if(chapterCache.size>8)chapterCache.delete(chapterCache.keys().next().value);return data;}
 function preloadAdjacentChapters(bookIndex,chapter){const adjacent=[];if(chapter<books[bookIndex-1][1])adjacent.push([bookIndex,chapter+1]);else if(bookIndex<books.length)adjacent.push([bookIndex+1,1]);if(chapter>1)adjacent.push([bookIndex,chapter-1]);else if(bookIndex>1)adjacent.push([bookIndex-1,books[bookIndex-2][1]]);adjacent.forEach(([book,number])=>{const key=book+":"+number;if(!chapterCache.has(key))getChapterData(book,number).catch(()=>{});});}
@@ -44,7 +46,7 @@ async function loadChapter(){
   const fragment=document.createDocumentFragment();
   data.verses.forEach(item=>{
    const paragraph=document.createElement("p");
-   paragraph.className="bible-verse";
+   paragraph.className="bible-verse"+(isFamousVerse(bookSelect.value,chapter,Number(item.verse))?" famous-verse":"");
    const number=document.createElement("sup");
    number.className="verse-number";
    number.textContent=String(item.verse??"");
