@@ -93,7 +93,6 @@ clearHistoryButton.addEventListener("click",()=>{
   historyList.append(el("p","story-history-empty","Não foi possível apagar o histórico. Tente novamente nas configurações do navegador."));
  }
 });
-renderQuizHistory();});
 renderQuizHistory();
 const filterButtons=[...document.querySelectorAll("[data-filter]")];let activeFilter="Todas";
 function el(tag,cls,txt){const node=document.createElement(tag);if(cls)node.className=cls;if(txt!==undefined)node.textContent=txt;return node;}
