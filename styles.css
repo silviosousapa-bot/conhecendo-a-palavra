@@ -203,3 +203,15 @@ footer{border-top:1px solid #c9a85c30}
 .story-history-detail,.story-history-date{display:block;margin:5px 0 0;color:#687386;font:11px/1.5 Arial,sans-serif}
 .story-history-note{margin-top:12px}
 @media(max-width:650px){.story-history{padding:15px}.story-history-heading{align-items:flex-start;flex-direction:column}.story-history-clear{min-height:44px}.story-history-top strong{line-height:1.5}}
+
+
+/* Painel de progresso das histórias */
+.story-progress-overview{margin:15px 0}
+.story-progress-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.story-progress-stat{min-width:0;padding:12px;border:1px solid #e8e3d8;border-radius:8px;background:#fffdf9}
+.story-progress-stat strong{display:block;color:#263754;font:bold 18px Georgia,serif;overflow-wrap:anywhere}
+.story-progress-stat span{display:block;margin-top:5px;color:#687386;font:10px/1.5 Arial,sans-serif}
+.story-progress-track{height:9px;margin-top:12px;overflow:hidden;border-radius:10px;background:#e9edf3}
+.story-progress-fill{height:100%;border-radius:10px;background:#c9a85c;transition:width .25s ease}
+@media(min-width:700px){.story-progress-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:360px){.story-progress-stat{padding:10px}.story-progress-stat strong{font-size:16px}}
