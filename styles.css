@@ -90,3 +90,11 @@ footer{border-top:1px solid #c9a85c30}
  .story-scene p,.story-lesson p{font-size:14px;line-height:1.8}
  .story-lesson{padding:16px 14px}
 }
+
+
+/* Identificação do testamento em cada história */
+.story-card-top{flex-wrap:wrap;gap:8px}
+.story-period{display:inline-flex;align-items:center;padding:6px 9px;border:1px solid #e8e1d1;border-radius:20px;color:#596477;background:#fffdf9;font:9px Arial,sans-serif;letter-spacing:.25px}
+.story-number{flex:0 0 38px}
+.story-theme{max-width:100%;text-align:center}
+@media(max-width:390px){.story-card-top{justify-content:flex-start}.story-theme{margin-left:auto}}
