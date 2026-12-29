@@ -46,7 +46,7 @@ async function loadChapter(){
   readingStatus.textContent=data.verses.length+" versículos carregados.";
  }catch(error){
   if(currentRequest!==requestNumber)return;
-  readingStatus.textContent="Não foi possível carregar este capítulo agora. Verifique sua conexão e tente novamente.";
+  readingStatus.textContent="Não foi possível carregar o capítulo. Detalhe técnico: "+(error&&error.message?error.message:"erro desconhecido")+". Verifique sua conexão e tente novamente.";
   const retry=document.createElement("button");
   retry.type="button";
   retry.className="reading-retry";
