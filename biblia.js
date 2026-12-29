@@ -24,8 +24,10 @@ async function loadChapter(){
  verseList.replaceChildren();
  readingStatus.hidden=false;
  readingStatus.textContent="Carregando "+bookSelect.value+" "+chapter+"...";
+ const controller=new AbortController();
+ const timeoutId=setTimeout(()=>controller.abort(),12000);
  try{
-  const response=await fetch("https://api.getbible.net/v2/livre/"+bookIndex+"/"+chapter+".json");
+  const response=await fetch("https://api.getbible.net/v2/livre/"+bookIndex+"/"+chapter+".json",{signal:controller.signal,cache:"no-cache"});
   if(!response.ok)throw new Error("Não foi possível consultar o capítulo (HTTP "+response.status+").");
   const data=await response.json();
   if(currentRequest!==requestNumber)return;
@@ -46,13 +48,16 @@ async function loadChapter(){
   readingStatus.textContent=data.verses.length+" versículos carregados.";
  }catch(error){
   if(currentRequest!==requestNumber)return;
-  readingStatus.textContent="Não foi possível carregar o capítulo. Detalhe técnico: "+(error&&error.message?error.message:"erro desconhecido")+". Verifique sua conexão e tente novamente.";
+  const detail=error&&error.name==="AbortError"?"A fonte demorou mais de 12 segundos para responder.":(error&&error.message?error.message:"erro desconhecido");
+  readingStatus.textContent="Não foi possível carregar o capítulo. Detalhe técnico: "+detail+" Verifique sua conexão e tente novamente.";
   const retry=document.createElement("button");
   retry.type="button";
   retry.className="reading-retry";
   retry.textContent="Tentar novamente";
   retry.addEventListener("click",loadChapter);
   readingStatus.append(document.createTextNode(" "),retry);
+ }finally{
+  clearTimeout(timeoutId);
  }
 }
 bookSelect.addEventListener("change",updateChapters);
