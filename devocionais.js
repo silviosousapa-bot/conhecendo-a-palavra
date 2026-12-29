@@ -221,7 +221,18 @@ const devotionals = [...legacyDevotionals, ...journeyDevotionals];
 const list = document.getElementById("devotionalList");
 const search = document.getElementById("devotionalSearch");
 const count = document.getElementById("devotionalCount");
-const filterButtons = [...document.querySelectorAll("[data-filter]")];
+const filterContainer = document.getElementById("devotionalFilters");
+const categories = ["Todos", ...new Set([...legacyDevotionals, ...journeyDevotionals].map(item => item.category))];
+filterContainer.innerHTML = "";
+categories.forEach(category => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "filter-button" + (category === "Todos" ? " active" : "");
+  button.dataset.filter = category;
+  button.textContent = category;
+  filterContainer.append(button);
+});
+const filterButtons = [...filterContainer.querySelectorAll("[data-filter]")];
 const progressKey = "conhecendo-palavra-devocional-jornada-v1";
 let completedDays = new Set();
 try { completedDays = new Set(JSON.parse(localStorage.getItem(progressKey) || "[]")); } catch { completedDays = new Set(); }
@@ -309,7 +320,7 @@ filterButtons.forEach(button => {
     activeFilter = button.dataset.filter;
     filterButtons.forEach(item => item.classList.toggle("active", item === button));
     renderDevotionals();
-updateProgress();
   });
 });
 renderDevotionals();
+updateProgress();
