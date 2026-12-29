@@ -126,3 +126,19 @@ footer{border-top:1px solid #c9a85c30}
 .story-curiosity strong{display:block;margin-bottom:5px;color:#263754;font: bold 12px/1.5 Arial,sans-serif}
 .story-curiosity p{margin:0;color:#566174;font:12px/1.75 Arial,sans-serif}
 @media(max-width:650px){.story-curiosities{padding:15px}.story-curiosity p{font-size:13px;line-height:1.8}}
+
+
+/* Quiz de aprendizagem das histórias */
+.story-quiz{margin-top:17px;padding:16px;border:1px solid #e4e8ef;border-radius:9px;background:#f8f9fc}
+.story-quiz>h3{margin:0 0 8px;color:#263754;font:bold 12px Arial,sans-serif;letter-spacing:.6px;text-transform:uppercase}
+.quiz-progress{margin:0 0 14px;color:#687386;font:11px Arial,sans-serif}
+.quiz-question{padding:13px 0;border-top:1px solid #e5e9f0}
+.quiz-question-title{margin:0 0 10px;color:#263754;font:bold 13px/1.6 Arial,sans-serif}
+.quiz-options{display:grid;gap:8px}
+.quiz-option{width:100%;min-height:42px;padding:10px 12px;border:1px solid #dce2eb;border-radius:7px;background:#fff;color:#354258;text-align:left;font:12px/1.5 Arial,sans-serif;cursor:pointer}
+.quiz-option:disabled{cursor:default;opacity:1}
+.quiz-option.correct{border-color:#6e9b7d;background:#edf6ef;color:#285c3a}
+.quiz-option.incorrect{border-color:#c98585;background:#fbefef;color:#873b3b}
+.quiz-feedback{margin:9px 0 0;color:#4e5d70;font:12px/1.7 Arial,sans-serif}
+.quiz-result{margin:12px 0 0;padding:12px;border-radius:7px;background:#e9eef7;color:#263754;font:bold 13px Arial,sans-serif}
+@media(max-width:650px){.story-quiz{padding:14px}.quiz-option{min-height:46px;font-size:13px}.quiz-feedback{font-size:13px;line-height:1.8}}
