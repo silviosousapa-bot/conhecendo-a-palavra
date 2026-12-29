@@ -429,3 +429,14 @@ footer{border-top:1px solid rgba(200,164,91,.22)}
  .pv-actions button,.pv-actions select,.pv-favorite{min-height:40px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Navegação inferior compacta para experiência de aplicativo */
+.app-bottom-nav{display:none}
+@media(max-width:680px){
+ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ .app-bottom-nav{position:fixed;z-index:30;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid #e8e4db;box-shadow:0 -8px 28px rgba(16,27,53,.09);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+ .app-bottom-nav a{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 2px;border-radius:9px;color:#7a8494;text-decoration:none;font:600 10px/1.25 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+ .app-bottom-nav a.active{color:#17294d;background:#f5f1e8}
+ .app-nav-icon{height:22px;display:grid;place-items:center;font:22px/1 Arial,sans-serif}
+ .app-bottom-nav a.active .app-nav-icon{color:#9a7938}
+}
