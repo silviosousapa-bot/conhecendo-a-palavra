@@ -186,3 +186,20 @@ footer{border-top:1px solid #c9a85c30}
  body.certificate-print-mode .certificate-print{display:none}
 }
 @media(max-width:650px){.story-certificate{padding:22px 14px}.story-certificate h2{font-size:21px}.certificate-participant{font-size:20px}}
+
+
+/* Histórico local de aprendizagem */
+.story-history{margin:24px 0;padding:18px;border:1px solid #e5e9f0;border-radius:10px;background:#fff}
+.story-history-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.story-history-heading h2{margin:0;color:#263754;font: bold 17px Georgia,serif}
+.story-history-heading p,.story-history-note{margin:5px 0 0;color:#687386;font:11px/1.6 Arial,sans-serif}
+.story-history-clear{min-height:40px;padding:8px 11px;border:1px solid #dce2eb;border-radius:7px;background:#fff;color:#526078;font: bold 10px Arial,sans-serif}
+.story-history-clear:disabled{opacity:.45}
+.story-history-empty{padding:13px 0;color:#687386;font:12px/1.7 Arial,sans-serif}
+.story-history-item{padding:12px 0;border-top:1px solid #edf0f4}
+.story-history-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.story-history-top strong{color:#263754;font:bold 12px Arial,sans-serif}
+.story-history-percent{color:#795e2d;font:bold 13px Arial,sans-serif}
+.story-history-detail,.story-history-date{display:block;margin:5px 0 0;color:#687386;font:11px/1.5 Arial,sans-serif}
+.story-history-note{margin-top:12px}
+@media(max-width:650px){.story-history{padding:15px}.story-history-heading{align-items:flex-start;flex-direction:column}.story-history-clear{min-height:44px}.story-history-top strong{line-height:1.5}}
