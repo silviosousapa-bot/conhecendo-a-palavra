@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Conhecendo a Palavra",
+  "short_name": "Palavra Viva",
+  "description": "Conheça, aprenda e viva a Palavra de Deus.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fbfaf7",
+  "theme_color": "#101d3a",
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}
+  ]
+}
