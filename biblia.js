@@ -32,7 +32,7 @@ const jesusPassages={
 "Mateus:11":[[25,30]],"Mateus:13":[[1,23]],"Mateus:18":[[1,6],[10,14],[21,35]],"Mateus:22":[[34,40]],"Mateus:24":[[4,14],[29,31],[36,44]],"Mateus:25":[[1,13],[31,46]],"Mateus:28":[[18,20]],
 "Marcos:4":[[35,41]],"Marcos:10":[[17,31]],"Marcos:12":[[28,34]],"Marcos:13":[[5,13],[24,37]],
 "Lucas:4":[[16,21]],"Lucas:6":[[20,49]],"Lucas:10":[[25,37]],"Lucas:15":[[1,32]],"Lucas:18":[[18,30]],"Lucas:22":[[14,20]],"Lucas:24":[[36,49]],
-"João:3":[[1,21]],"João:4":[[7,26]],"João:6":[[26,40],[47,58]],"João:8":[[1,12],[31,59]],"João:10":[[1,18]],"João:13":[[1,17],[31,35]],"João:14":[[1,31]],"João:15":[[1,27]],"João:16":[[1,33]],"João:17":[[1,26]]
+"João:3":[[1,21]],"João:4":[[7,26]],"João:6":[[26,40],[47,58]],"João:8":[[1,12],[31,59]],"João:10":[[1,18]],"João:13":[[1,17],[31,35]],"João:14":[[1,4],[6,7],[9,21],[23,31]],"João:15":[[1,27]],"João:16":[[1,33]],"João:17":[[1,26]]
 };
 function isJesusVerse(bookName,chapter,verse){const ranges=jesusPassages[bookName+":"+chapter]||[];return ranges.some(([start,end])=>verse>=start&&verse<=end);}
 function chapterUrl(bookIndex,chapter){return "https://api.getbible.net/v2/livre/"+bookIndex+"/"+chapter+".json";}
