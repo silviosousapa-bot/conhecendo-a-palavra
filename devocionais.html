@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d3a">
+  <meta name="description" content="Devocionais para refletir na Palavra e fortalecer a caminhada com Deus.">
+  <title>Devocionais | Conhecendo a Palavra</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">✦</span><span><strong>Conhecendo a Palavra</strong><small>Conheça. Aprenda. Viva.</small></span></a>
+    <a class="back-link" href="index.html">← Voltar ao início</a>
+  </header>
+  <main>
+    <section class="study-hero devotional-hero">
+      <span class="eyebrow">UM TEMPO COM DEUS</span>
+      <h1>Devocionais</h1>
+      <p>Separe alguns minutos para ler, refletir e colocar a Palavra em prática. Uma jornada de fé começa também nas pequenas escolhas de cada dia.</p>
+    </section>
+    <section class="study-library">
+      <label class="study-search-label" for="devotionalSearch">Encontre uma reflexão</label>
+      <input class="study-search" id="devotionalSearch" type="search" placeholder="Buscar por tema, palavra ou referência...">
+      <div class="prayer-filters devotional-filters" id="devotionalFilters" aria-label="Filtrar devocionais">
+        <button class="filter-button active" data-filter="Todos" type="button">Todos</button>
+        <button class="filter-button" data-filter="Fé" type="button">Fé</button>
+        <button class="filter-button" data-filter="Confiança" type="button">Confiança</button>
+        <button class="filter-button" data-filter="Amor" type="button">Amor</button>
+        <button class="filter-button" data-filter="Esperança" type="button">Esperança</button>
+        <button class="filter-button" data-filter="Sabedoria" type="button">Sabedoria</button>
+      </div>
+      <p class="devotional-count" id="devotionalCount" aria-live="polite"></p>
+      <div class="devotional-list" id="devotionalList"></div>
+      <p class="study-disclaimer">Os textos de reflexão e as orações são conteúdos originais de apoio. As referências indicam passagens bíblicas para leitura; consulte o texto bíblico e considere o contexto de cada passagem.</p>
+    </section>
+  </main>
+  <footer><a class="footer-brand" href="index.html">✦ Conhecendo a Palavra</a><p>Conheça. Aprenda. Viva.</p><small>Projeto em desenvolvimento.</small></footer>
+  <script src="devocionais.js"></script>
+</body>
+</html>
