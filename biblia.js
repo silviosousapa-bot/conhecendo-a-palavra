@@ -13,8 +13,28 @@ const previousChapterBottom=document.querySelector("#previousChapterBottom");
 const nextChapterBottom=document.querySelector("#nextChapterBottom");
 let requestNumber=0;
 const chapterCache=new Map();
-const famousPassages={"Salmos:23":[[1,6]],"João:3":[[16,16]],"Filipenses:4":[[13,13]],"Romanos:8":[[28,28]]};
+const famousPassages={
+"Gênesis:1":[[1,3]],"Gênesis:12":[[1,3]],"Êxodo:3":[[14,15]],"Deuteronômio:6":[[4,9]],"Josué:1":[[8,9]],
+"Salmos:1":[[1,6]],"Salmos:19":[[1,4]],"Salmos:23":[[1,6]],"Salmos:27":[[1,4]],"Salmos:34":[[1,8]],"Salmos:37":[[3,5]],"Salmos:46":[[1,3],[10,11]],"Salmos:51":[[10,12]],"Salmos:91":[[1,4],[9,11]],"Salmos:100":[[1,5]],"Salmos:119":[[9,11],[105,105]],"Salmos:121":[[1,8]],"Salmos:139":[[1,6],[13,14]],
+"Provérbios:3":[[5,6]],"Provérbios:4":[[23,23]],"Provérbios:16":[[3,3],[9,9]],"Provérbios:18":[[10,10]],"Provérbios:22":[[6,6]],
+"Isaías:9":[[6,7]],"Isaías:40":[[28,31]],"Isaías:41":[[10,10]],"Isaías:53":[[4,6]],"Jeremias:29":[[11,13]],"Lamentações:3":[[22,24]],
+"Daniel:3":[[16,18]],"Miqueias:6":[[8,8]],"Habacuque:3":[[17,19]],
+"Mateus:5":[[3,12]],"Mateus:6":[[9,13],[33,34]],"Mateus:7":[[7,8]],"Mateus:11":[[28,30]],"Mateus:22":[[37,39]],"Mateus:28":[[18,20]],
+"Marcos:10":[[27,27]],"Lucas:1":[[37,38]],"Lucas:6":[[31,31]],"Lucas:15":[[4,7],[11,32]],
+"João:1":[[1,5],[12,14]],"João:3":[[16,17]],"João:8":[[12,12],[31,32]],"João:10":[[10,11]],"João:11":[[25,26]],"João:14":[[1,6],[27,27]],"João:15":[[5,5]],"João:16":[[33,33]],
+"Atos:1":[[8,8]],"Romanos:5":[[1,8]],"Romanos:8":[[1,2],[28,39]],"Romanos:12":[[1,2]],"1 Coríntios:13":[[4,8],[13,13]],"1 Coríntios:16":[[13,14]],"2 Coríntios:5":[[17,21]],"Gálatas:5":[[22,23]],"Efésios:2":[[8,10]],"Efésios:6":[[10,18]],"Filipenses:4":[[6,8],[13,13]],"2 Timóteo:1":[[7,7]],"Hebreus:11":[[1,6]],"Hebreus:12":[[1,2]],"Tiago:1":[[5,5],[19,20]],"1 Pedro:5":[[7,7]],"1 João:1":[[9,9]],"1 João:4":[[7,12],[18,19]],"Apocalipse:21":[[3,4]],"Apocalipse:22":[[12,13]]
+};
 function isFamousVerse(bookName,chapter,verse){const ranges=famousPassages[bookName+":"+chapter]||[];return ranges.some(([start,end])=>verse>=start&&verse<=end);}
+const jesusPassages={
+"Mateus:5":[[3,12],[13,16],[17,20],[21,26],[27,30],[31,32],[33,37],[38,42],[43,48]],
+"Mateus:6":[[1,4],[5,15],[16,18],[19,24],[25,34]],
+"Mateus:7":[[1,6],[7,11],[12,14],[15,20],[21,23],[24,27]],
+"Mateus:11":[[25,30]],"Mateus:13":[[1,23]],"Mateus:18":[[1,6],[10,14],[21,35]],"Mateus:22":[[34,40]],"Mateus:24":[[4,14],[29,31],[36,44]],"Mateus:25":[[1,13],[31,46]],"Mateus:28":[[18,20]],
+"Marcos:4":[[35,41]],"Marcos:10":[[17,31]],"Marcos:12":[[28,34]],"Marcos:13":[[5,13],[24,37]],
+"Lucas:4":[[16,21]],"Lucas:6":[[20,49]],"Lucas:10":[[25,37]],"Lucas:15":[[1,32]],"Lucas:18":[[18,30]],"Lucas:22":[[14,20]],"Lucas:24":[[36,49]],
+"João:3":[[1,21]],"João:4":[[7,26]],"João:6":[[26,40],[47,58]],"João:8":[[1,12],[31,59]],"João:10":[[1,18]],"João:13":[[1,17],[31,35]],"João:14":[[1,31]],"João:15":[[1,27]],"João:16":[[1,33]],"João:17":[[1,26]]
+};
+function isJesusVerse(bookName,chapter,verse){const ranges=jesusPassages[bookName+":"+chapter]||[];return ranges.some(([start,end])=>verse>=start&&verse<=end);}
 function chapterUrl(bookIndex,chapter){return "https://api.getbible.net/v2/livre/"+bookIndex+"/"+chapter+".json";}
 async function getChapterData(bookIndex,chapter,signal){const key=bookIndex+":"+chapter;if(chapterCache.has(key))return chapterCache.get(key);const response=await fetch(chapterUrl(bookIndex,chapter),signal?{signal}:{});if(!response.ok)throw new Error("Não foi possível consultar o capítulo (HTTP "+response.status+").");const data=await response.json();if(!data||!Array.isArray(data.verses)||data.verses.length===0)throw new Error("A fonte não retornou os versículos deste capítulo.");chapterCache.set(key,data);if(chapterCache.size>8)chapterCache.delete(chapterCache.keys().next().value);return data;}
 function preloadAdjacentChapters(bookIndex,chapter){const adjacent=[];if(chapter<books[bookIndex-1][1])adjacent.push([bookIndex,chapter+1]);else if(bookIndex<books.length)adjacent.push([bookIndex+1,1]);if(chapter>1)adjacent.push([bookIndex,chapter-1]);else if(bookIndex>1)adjacent.push([bookIndex-1,books[bookIndex-2][1]]);adjacent.forEach(([book,number])=>{const key=book+":"+number;if(!chapterCache.has(key))getChapterData(book,number).catch(()=>{});});}
@@ -46,7 +66,11 @@ async function loadChapter(){
   const fragment=document.createDocumentFragment();
   data.verses.forEach(item=>{
    const paragraph=document.createElement("p");
-   paragraph.className="bible-verse"+(isFamousVerse(bookSelect.value,chapter,Number(item.verse))?" famous-verse":"");
+   const verseNumber=Number(item.verse);
+   const classes=["bible-verse"];
+   if(isFamousVerse(bookSelect.value,chapter,verseNumber))classes.push("famous-verse");
+   if(isJesusVerse(bookSelect.value,chapter,verseNumber))classes.push("jesus-verse");
+   paragraph.className=classes.join(" ");
    const number=document.createElement("sup");
    number.className="verse-number";
    number.textContent=String(item.verse??"");
