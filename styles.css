@@ -273,3 +273,12 @@ footer{border-top:1px solid #c9a85c30}
 .devotional-journey .journey-note{margin-bottom:0}
 .journey-complete{display:block;width:100%;min-height:44px;margin-top:18px;padding:11px 14px;border:1px solid var(--gold);border-radius:7px;background:#f7f3e9;color:var(--navy);font:bold 12px Arial,sans-serif;cursor:pointer}
 .journey-complete:focus-visible{outline:3px solid #9ab5df;outline-offset:2px}
+
+
+/* Destaque do próximo passo na jornada devocional */
+.devotional-next{border:1px solid var(--gold);border-radius:9px;background:#fffdf7}
+.devotional-next>details>summary{padding-left:10px;padding-right:10px}
+.journey-next{margin:14px 0 9px;color:var(--navy)!important;font-weight:bold!important}
+.journey-resume{width:100%;min-height:44px;padding:11px 14px;border:0;border-radius:7px;background:var(--navy);color:#fff;font:bold 12px Arial,sans-serif;cursor:pointer}
+.journey-resume:focus-visible{outline:3px solid #9ab5df;outline-offset:3px}
+.devotional-next .journey-complete{margin-left:0}
