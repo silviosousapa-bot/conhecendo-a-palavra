@@ -5,14 +5,56 @@ const bookSelect=document.querySelector("#bookSelect");
 const chapterSelect=document.querySelector("#chapterSelect");
 const title=document.querySelector("#readingTitle");
 const reference=document.querySelector("#referenceText");
+const readingStatus=document.querySelector("#readingStatus");
+const verseList=document.querySelector("#verseList");
+let requestNumber=0;
 books.forEach(([name])=>{const option=document.createElement("option");option.value=name;option.textContent=name;bookSelect.append(option);});
 function updateChapters(){
  const selected=books.find(([name])=>name===bookSelect.value);
  chapterSelect.replaceChildren();
  for(let i=1;i<=selected[1];i++){const option=document.createElement("option");option.value=String(i);option.textContent=String(i);chapterSelect.append(option);}
- updateReference();
+ loadChapter();
 }
 function updateReference(){const text=bookSelect.value+" "+chapterSelect.value;title.textContent=text;reference.textContent=text;}
+async function loadChapter(){
+ const currentRequest=++requestNumber;
+ const bookIndex=books.findIndex(([name])=>name===bookSelect.value)+1;
+ const chapter=Number(chapterSelect.value);
+ updateReference();
+ verseList.replaceChildren();
+ readingStatus.hidden=false;
+ readingStatus.textContent="Carregando "+bookSelect.value+" "+chapter+"...";
+ try{
+  const response=await fetch("https://api.getbible.net/v2/livre/"+bookIndex+"/"+chapter+".json");
+  if(!response.ok)throw new Error("Não foi possível consultar o capítulo (HTTP "+response.status+").");
+  const data=await response.json();
+  if(currentRequest!==requestNumber)return;
+  if(!data||!Array.isArray(data.verses)||data.verses.length===0)throw new Error("A fonte não retornou os versículos deste capítulo.");
+  const fragment=document.createDocumentFragment();
+  data.verses.forEach(item=>{
+   const paragraph=document.createElement("p");
+   paragraph.className="bible-verse";
+   const number=document.createElement("sup");
+   number.className="verse-number";
+   number.textContent=String(item.verse??"");
+   const text=document.createElement("span");
+   text.textContent=String(item.text??"");
+   paragraph.append(number,document.createTextNode(" "),text);
+   fragment.append(paragraph);
+  });
+  verseList.append(fragment);
+  readingStatus.textContent=data.verses.length+" versículos carregados.";
+ }catch(error){
+  if(currentRequest!==requestNumber)return;
+  readingStatus.textContent="Não foi possível carregar este capítulo agora. Verifique sua conexão e tente novamente.";
+  const retry=document.createElement("button");
+  retry.type="button";
+  retry.className="reading-retry";
+  retry.textContent="Tentar novamente";
+  retry.addEventListener("click",loadChapter);
+  readingStatus.append(document.createTextNode(" "),retry);
+ }
+}
 bookSelect.addEventListener("change",updateChapters);
-chapterSelect.addEventListener("change",updateReference);
+chapterSelect.addEventListener("change",loadChapter);
 updateChapters();
