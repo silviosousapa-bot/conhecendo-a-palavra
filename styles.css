@@ -59,3 +59,11 @@ footer{border-top:1px solid #c9a85c30}
 .story-lesson{margin-top:15px;padding:15px;background:#f5f2eb;border-left:3px solid var(--gold);color:var(--ink);font:12px/1.7 Arial,sans-serif}
 .story-lesson p{margin:5px 0 10px}
 @media(max-width:650px){.story-grid{grid-template-columns:1fr}.story-card{padding:19px}.story-card h2{font-size:23px}}
+
+/* Ajustes finais do catálogo de histórias */
+.story-filters{margin-top:18px}
+.devotional-count{margin:14px 0 0;color:var(--muted);font:11px Arial,sans-serif}
+.story-card{display:flex;flex-direction:column}
+.story-details{margin-top:auto;padding-top:14px}
+.story-details summary{display:inline-block}
+.story-card .story-intro{margin-bottom:18px}
