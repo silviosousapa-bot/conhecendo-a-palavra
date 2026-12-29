@@ -448,7 +448,8 @@ const godPassages={
 "Zacarias:13":[[1,2],[4,8]],
 "Malaquias:1":[[2,8],[10,10],[12,14]],
 "Malaquias:2":[[2,2],[5,5],[9,9],[16,16]],
-"Malaquias:3":[[1,1],[5,10],[12,14],[17,17],[19,19],[22,22]]
+"Malaquias:3":[[1,1],[5,10],[12,14],[17,17]],
+"Malaquias:4":[[1,6]]
 };
 function isGodVerse(bookName,chapter,verse){const ranges=godPassages[bookName+":"+chapter]||[];return ranges.some(([start,end])=>verse>=start&&verse<=end);}
 function chapterUrl(bookIndex,chapter){return "https://api.getbible.net/v2/livre/"+bookIndex+"/"+chapter+".json";}
