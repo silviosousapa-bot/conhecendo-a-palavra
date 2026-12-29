@@ -162,3 +162,27 @@ footer{border-top:1px solid #c9a85c30}
 .quiz-result-score{margin:8px 0;color:#795e2d;font:bold 13px Arial,sans-serif}
 .quiz-result-message,.quiz-result-reference{margin:6px 0 0;color:#566174;font:12px/1.75 Arial,sans-serif}
 @media(max-width:650px){.quiz-result{padding:14px}.quiz-result-message,.quiz-result-reference{font-size:13px;line-height:1.8}}
+
+
+/* Certificado pessoal de conclusão */
+.certificate-form{margin-top:14px;padding-top:12px;border-top:1px solid #e5e9f0}
+.certificate-label{display:block;margin:0 0 6px;color:#354258;font:bold 11px Arial,sans-serif}
+.certificate-name{box-sizing:border-box;width:100%;min-height:44px;padding:10px 12px;border:1px solid #dce2eb;border-radius:7px;background:#fff;color:#263754;font:13px Arial,sans-serif}
+.quiz-certificate-button,.certificate-print{margin-top:9px;min-height:44px;padding:10px 14px;border:1px solid #c9a85c;border-radius:7px;background:#f5f0e5;color:#795e2d;font:bold 12px Arial,sans-serif;cursor:pointer}
+.certificate-message{color:#873b3b;font:12px Arial,sans-serif}
+.story-certificate{margin-top:16px;padding:26px 20px;border:5px double #c9a85c;border-radius:8px;background:#fffdf8;text-align:center;color:#263754}
+.story-certificate[hidden]{display:none}
+.certificate-brand{margin:0;color:#8a6d35;font:bold 10px Arial,sans-serif;letter-spacing:2px}
+.story-certificate h2{margin:12px 0;font: bold 24px Georgia,serif}
+.certificate-intro,.certificate-description,.certificate-reference,.certificate-date,.certificate-note{color:#596477;font:12px/1.7 Arial,sans-serif}
+.certificate-participant{margin:12px 0;color:#263754;font:bold 23px Georgia,serif;overflow-wrap:anywhere}
+.story-certificate h3{margin:8px 0;color:#8a6d35;font: bold 17px Georgia,serif}
+.certificate-score{color:#263754;font:bold 13px Arial,sans-serif}
+.certificate-print{background:#263754;border-color:#263754;color:#fff}
+@media print{
+ body.certificate-print-mode *{visibility:hidden!important}
+ body.certificate-print-mode .story-certificate,body.certificate-print-mode .story-certificate *{visibility:visible!important}
+ body.certificate-print-mode .story-certificate{position:absolute;left:0;top:0;width:100%;box-sizing:border-box;margin:0;border:6px double #c9a85c;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body.certificate-print-mode .certificate-print{display:none}
+}
+@media(max-width:650px){.story-certificate{padding:22px 14px}.story-certificate h2{font-size:21px}.certificate-participant{font-size:20px}}
