@@ -262,3 +262,14 @@ footer{border-top:1px solid #c9a85c30}
 
 /* Palavras diretas de Deus no Antigo Testamento */
 .god-verse{margin:5px -10px;padding:12px 12px;background:#edf5ff;border-left:3px solid #3978bd;border-bottom-color:#d2e2f5;border-radius:3px}.god-verse .verse-number{color:#245d9b;font-weight:bold}
+
+
+/* Jornada de 30 dias de devocionais */
+.devotional-journey{margin:0 0 24px;padding:18px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.devotional-journey h2{margin:0;color:var(--navy);font:normal 21px Georgia,serif}
+.devotional-journey p{color:var(--muted);font:12px/1.65 Arial,sans-serif}
+.journey-track{height:9px;overflow:hidden;border-radius:10px;background:#e9edf3}
+.journey-fill{height:100%;width:0;border-radius:10px;background:var(--gold);transition:width .2s ease}
+.devotional-journey .journey-note{margin-bottom:0}
+.journey-complete{display:block;width:100%;min-height:44px;margin-top:18px;padding:11px 14px;border:1px solid var(--gold);border-radius:7px;background:#f7f3e9;color:var(--navy);font:bold 12px Arial,sans-serif;cursor:pointer}
+.journey-complete:focus-visible{outline:3px solid #9ab5df;outline-offset:2px}
