@@ -302,6 +302,7 @@ function renderDevotionals() {
     const title = document.createElement("strong");
     title.textContent = item.title;
     const meta = document.createElement("small");
+    meta.className = "devotional-meta";
     meta.textContent = `${item.category} • ${item.reference}`;
     heading.append(title, meta);
     summary.append(number, heading);
