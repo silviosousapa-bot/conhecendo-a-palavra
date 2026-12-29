@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d3a">
+  <meta name="description" content="Filmes bíblicos em animação 3D cinematográfica no Conhecendo a Palavra.">
+  <title>Filmes Bíblicos | Conhecendo a Palavra</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .films-page{max-width:1080px;margin:0 auto;padding:34px 20px 90px}
+    .films-hero{position:relative;overflow:hidden;border-radius:24px;padding:clamp(28px,6vw,58px);background:linear-gradient(120deg,#101d3a,#263e68);color:#fff}
+    .films-hero .eyebrow{color:#d9c58a}.films-hero h1{max-width:680px;font-size:clamp(2rem,6vw,3.5rem);line-height:1.08;margin:14px 0}.films-hero p{max-width:620px;color:#e0e7f3;line-height:1.7}
+    .films-kicker{display:inline-flex;padding:7px 12px;border:1px solid #ffffff55;border-radius:30px;font-size:.78rem;letter-spacing:.08em}
+    .films-section{margin:36px 0}.films-section h2{font-size:1.6rem;margin-bottom:8px}.films-muted{color:var(--muted,#667085);line-height:1.65}
+    .film-card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;padding:18px;border:1px solid var(--border,#e5e7eb);border-radius:22px;background:var(--surface,#fff)}
+    .film-art{min-height:250px;border-radius:16px;background:linear-gradient(145deg,#263e68,#101d3a);display:grid;place-items:center;text-align:center;color:#fff;padding:22px}
+    .film-art span{font-size:3.5rem}.film-art strong{display:block;font-size:1.35rem;margin-top:10px}.film-info h3{font-size:1.5rem;margin:10px 0}.film-info p{line-height:1.65;color:var(--muted,#667085)}
+    .film-status{display:inline-flex;border-radius:30px;padding:7px 11px;background:#f3ead1;color:#71551a;font-size:.8rem;font-weight:700}
+    .film-meta{font-size:.9rem;color:var(--muted,#667085)}
+    .film-note{padding:18px;border-left:4px solid #b89b54;background:var(--surface,#fff);border-radius:10px;line-height:1.65}
+    @media(max-width:700px){.film-card{grid-template-columns:1fr}.film-art{min-height:190px}.films-page{padding-inline:14px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Conhecendo a Palavra - início"><span class="brand-mark">✦</span><span><strong>Conhecendo a Palavra</strong><small>Conheça. Aprenda. Viva.</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav id="mainNav" class="main-nav"><a href="index.html">Início</a><a href="historias.html">Histórias</a><a href="favoritos.html">Favoritos</a></nav>
+  </header>
+  <main class="films-page">
+    <section class="films-hero">
+      <span class="films-kicker">CINEMA BÍBLICO • ANIMAÇÃO 3D</span>
+      <h1>Histórias da Bíblia ganhando vida.</h1>
+      <p>Uma futura coleção de filmes animados para conhecer as narrativas bíblicas com imagens, personagens, narração em português e ensinamentos das Escrituras.</p>
+    </section>
+    <section class="films-section" aria-labelledby="catalogTitle">
+      <span class="eyebrow">PRIMEIRA PRODUÇÃO</span>
+      <h2 id="catalogTitle">Filme-piloto</h2>
+      <p class="films-muted">Vamos desenvolver primeiro um filme completo para definir o padrão visual e narrativo dos demais.</p>
+      <article class="film-card">
+        <div class="film-art" role="img" aria-label="Identidade visual provisória do filme Noé e a Arca"><div><span aria-hidden="true">🚢</span><strong>NOÉ E A ARCA</strong><small>Uma aliança com Deus</small></div></div>
+        <div class="film-info">
+          <span class="film-status">Em pré-produção</span>
+          <h3>Noé e a Arca</h3>
+          <p>A história de Noé, a construção da arca, a entrada da família e dos animais, o dilúvio e a aliança representada pelo arco nas nuvens.</p>
+          <p class="film-meta">Gênesis 6–9 · Animação 3D cinematográfica · Narração em português brasileiro</p>
+          <p><strong>Etapa atual:</strong> preparação do roteiro e planejamento das cenas. O vídeo ainda não está disponível para assistir.</p>
+        </div>
+      </article>
+    </section>
+    <section class="films-section">
+      <h2>Como serão os filmes</h2>
+      <div class="film-card"><div><strong>Uma experiência de cinema no celular</strong><p class="films-muted">Vídeo em tela ampla, narração em português, som, legendas quando disponíveis e retomada da reprodução.</p></div><div><strong>Fidelidade às Escrituras</strong><p class="films-muted">Cada produção seguirá as referências bíblicas, distinguindo o texto das escolhas artísticas usadas para contar a história.</p></div></div>
+    </section>
+    <p class="film-note"><strong>Transparência:</strong> esta área já está preparada como catálogo, mas os filmes animados precisam ser produzidos e hospedados antes de habilitarmos o botão Assistir. Não exibiremos imagens estáticas como se fossem vídeos prontos.</p>
+  </main>
+  <footer><a class="footer-brand" href="index.html">✦ Conhecendo a Palavra</a><p>Conheça. Aprenda. Viva.</p><small>Projeto em desenvolvimento.</small></footer>
+  <script src="app.js"></script>
+  <script src="navigation.js"></script>
+</body>
+</html>
