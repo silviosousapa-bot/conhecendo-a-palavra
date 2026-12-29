@@ -242,3 +242,12 @@ footer{border-top:1px solid #c9a85c30}
 .bible-translation-credit{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);color:#788092;font:10px/1.7 Arial,sans-serif}
 .bible-translation-credit a{color:#80632c}
 @media(max-width:520px){.bible-verse{font-size:16px;line-height:1.85;padding:11px 1px}}
+
+
+/* Navegação entre capítulos bíblicos */
+.chapter-navigation{display:flex;justify-content:space-between;gap:12px;margin:-7px 0 22px}
+.chapter-nav-button{flex:1;min-height:46px;padding:10px 14px;border:1px solid #c9a85c;border-radius:8px;background:#fff;color:#795e2d;font:bold 13px Arial,sans-serif;cursor:pointer;transition:background .18s,transform .18s}
+.chapter-nav-button:hover:not(:disabled){background:#f7f2e7;transform:translateY(-1px)}
+.chapter-nav-button:disabled{border-color:#e5e7eb;background:#f4f5f7;color:#a0a7b2;cursor:not-allowed}
+.chapter-nav-button:focus-visible{outline:3px solid #9ab5df;outline-offset:2px}
+@media(max-width:420px){.chapter-navigation{gap:8px}.chapter-nav-button{padding:10px 8px;font-size:12px}}
