@@ -309,3 +309,19 @@ footer{border-top:1px solid #c9a85c30}
  .devotional-body p{font-size:15px;line-height:1.7}
  .devotional-card .study-number{min-width:40px;flex-basis:40px}
 }
+
+
+/* Ajustes finais de hierarquia e marcadores nos devocionais */
+.devotional-card details>summary{list-style:none!important}
+.devotional-card details>summary::marker{content:""}
+.devotional-card details>summary::-webkit-details-marker{display:none!important}
+.devotional-card .devotional-heading{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important;line-height:1.35!important}
+.devotional-card .devotional-heading>strong{display:block!important;width:100%;font:700 16px/1.35 Georgia,serif!important}
+.devotional-card .devotional-heading>small{display:block!important;width:100%;margin:0!important;font:12px/1.45 Arial,sans-serif!important;color:var(--muted)!important}
+.devotional-card .study-number{width:54px!important;min-width:54px!important;height:46px!important;flex:0 0 54px!important;padding:0 3px!important;white-space:nowrap!important;font:11px/1.2 Arial,sans-serif!important;text-align:center}
+.devotional-card .devotional-body p{font:15px/1.7 Arial,sans-serif!important}
+@media(max-width:600px){
+ .devotional-card .devotional-heading>strong{font-size:15px!important}
+ .devotional-card .devotional-heading>small{font-size:11px!important}
+ .devotional-card .study-number{width:54px!important;min-width:54px!important;flex-basis:54px!important}
+}
