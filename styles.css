@@ -230,3 +230,15 @@ footer{border-top:1px solid #c9a85c30}
 .story-share-button:focus-visible{outline:3px solid #c9a85c;outline-offset:3px}
 .story-share-button:active{transform:scale(.98)}
 @media(max-width:480px){.story-share-button{width:100%;margin-bottom:16px}}
+
+
+/* Leitor bíblico integrado */
+.reading-status{margin:0 0 16px;padding:12px 14px;border:1px solid #e8e3d9;border-radius:7px;background:#f7f5ef;color:#596477;font:12px/1.6 Arial,sans-serif}
+.reading-status:empty{display:none}
+.reading-retry{margin-left:8px;padding:7px 10px;border:1px solid #c9a85c;border-radius:5px;background:#fff;color:#795e2d;font:bold 11px Arial,sans-serif}
+.verse-list{color:#29344a}
+.bible-verse{margin:0;padding:12px 2px;border-bottom:1px solid #f0ece4;font:17px/1.9 Georgia,"Times New Roman",serif;overflow-wrap:anywhere}
+.verse-number{display:inline-block;margin-right:5px;color:#98783a;font:bold 11px Arial,sans-serif;vertical-align:super}
+.bible-translation-credit{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);color:#788092;font:10px/1.7 Arial,sans-serif}
+.bible-translation-credit a{color:#80632c}
+@media(max-width:520px){.bible-verse{font-size:16px;line-height:1.85;padding:11px 1px}}
