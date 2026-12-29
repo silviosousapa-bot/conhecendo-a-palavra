@@ -67,3 +67,26 @@ footer{border-top:1px solid #c9a85c30}
 .story-details{margin-top:auto;padding-top:14px}
 .story-details summary{display:inline-block}
 .story-card .story-intro{margin-bottom:18px}
+
+
+/* Leitura confortável das histórias no celular */
+.story-card{min-width:0;overflow-wrap:anywhere}
+.story-details summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:12px 0 2px;list-style:none}
+.story-details summary::-webkit-details-marker{display:none}
+.story-details summary:after{content:"＋";display:grid;place-items:center;width:28px;height:28px;flex:0 0 28px;border:1px solid #e6dcc4;border-radius:50%;color:#866a35;font:16px Arial,sans-serif}
+.story-details[open] summary:after{content:"−";background:#f5f2eb}
+.story-scenes{padding-top:12px}
+.story-scene{padding:17px 0}
+.story-scene p{margin:6px 0 0}
+.story-lesson{border-radius:0 7px 7px 0;padding:17px}
+.story-lesson h3{font-size:18px}
+.story-lesson strong{color:#795e2d}
+@media(max-width:650px){
+ .story-card{padding:20px 17px}
+ .story-card h2{line-height:1.25}
+ .story-intro{font-size:14px;line-height:1.8}
+ .story-details summary{font-size:13px}
+ .story-scene{padding:15px 0}
+ .story-scene p,.story-lesson p{font-size:14px;line-height:1.8}
+ .story-lesson{padding:16px 14px}
+}
