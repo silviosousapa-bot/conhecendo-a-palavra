@@ -67,6 +67,12 @@ function updateChapters(){
  const selected=books.find(([name])=>name===bookSelect.value);
  chapterSelect.replaceChildren();
  for(let i=1;i<=selected[1];i++){const option=document.createElement("option");option.value=String(i);option.textContent=String(i);chapterSelect.append(option);}
+ if(restoringProgress){
+  const saved=readBibleProgress();
+  if(saved&&saved.book===bookSelect.value&&Number(saved.chapter)>=1&&Number(saved.chapter)<=selected[1]){
+   chapterSelect.value=String(saved.chapter);
+  }
+ }
  loadChapter();
 }
 function updateReference(){const text=bookSelect.value+" "+chapterSelect.value;title.textContent=text;reference.textContent=text;updateChapterButtons();}
