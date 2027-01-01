@@ -1,26 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
 <defs>
- <radialGradient id="bg"><stop stop-color="#0754a0"/><stop offset=".65" stop-color="#062b5b"/><stop offset="1" stop-color="#06152f"/></radialGradient>
- <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff6a1"/><stop offset=".3" stop-color="#ffcf28"/><stop offset=".65" stop-color="#d88a00"/><stop offset="1" stop-color="#fff0a0"/></linearGradient>
- <linearGradient id="page" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffef4"/><stop offset="1" stop-color="#d9c49a"/></linearGradient>
- <filter id="glow"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
- <filter id="shadow"><feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dy="5"/><feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<radialGradient id="bg"><stop stop-color="#123e79"/><stop offset=".72" stop-color="#071d42"/><stop offset="1" stop-color="#020d27"/></radialGradient>
+<linearGradient id="gold" x2="0.8" y2="1"><stop stop-color="#fff5a3"/><stop offset=".25" stop-color="#ffcf32"/><stop offset=".6" stop-color="#c77a00"/><stop offset="1" stop-color="#fff0a0"/></linearGradient>
+<linearGradient id="page" x2="0" y2="1"><stop stop-color="#fffef2"/><stop offset="1" stop-color="#d9c28a"/></linearGradient>
+<filter id="glow"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="shadow"><feGaussianBlur stdDeviation="3"/></filter>
 </defs>
-<circle cx="256" cy="256" r="247" fill="url(#bg)" stroke="url(#gold)" stroke-width="13"/>
-<circle cx="256" cy="256" r="233" fill="none" stroke="#ffdb51" stroke-width="3"/>
-<g filter="url(#glow)" opacity=".95" stroke="#ffbd28" stroke-width="3">
- <path d="M256 27L267 112 315 56 289 132 371 91 305 151 397 150 309 177 386 216 298 198 337 274 274 217 256 300 238 217 175 274 214 198 126 216 203 177 115 150 207 151 141 91 223 132 197 56 245 112Z" fill="#ffb72a" opacity=".35"/>
-</g>
-<path d="M256 40v154M196 96h120" stroke="url(#gold)" stroke-width="31" stroke-linecap="square" filter="url(#shadow)"/>
-<path d="M256 40v154M196 96h120" stroke="#42220b" stroke-width="18" stroke-linecap="square"/>
-<path d="M256 178C215 129 153 140 143 181c-8 35 22 58 63 71M256 178c41-49 103-38 113 3 8 35-22 58-63 71" fill="none" stroke="url(#gold)" stroke-width="12"/>
-<g filter="url(#shadow)">
- <path d="M54 245Q148 207 250 260L256 385Q153 331 54 367Z" fill="url(#page)" stroke="#b87919" stroke-width="9"/>
- <path d="M458 245Q364 207 262 260L256 385Q359 331 458 367Z" fill="url(#page)" stroke="#b87919" stroke-width="9"/>
- <path d="M256 260v125" stroke="#9c5c12" stroke-width="5"/>
- <path d="M74 260q83-25 160 14M74 281q83-25 160 14M74 302q83-25 160 14M74 323q83-25 160 14M438 260q-83-25-160 14M438 281q-83-25-160 14M438 302q-83-25-160 14M438 323q-83-25-160 14" fill="none" stroke="#a9a08e" stroke-width="2" opacity=".75"/>
-</g>
-<path d="M256 357l-19-16 19 66 19-66Z" fill="#d71920" stroke="#8d1115" stroke-width="3"/>
-<text x="256" y="416" text-anchor="middle" font-family="Georgia,serif" font-size="47" font-style="italic" font-weight="bold" fill="#fff" stroke="#15213a" stroke-width="2" paint-order="stroke">Conhecendo a</text>
-<text x="256" y="478" text-anchor="middle" font-family="Georgia,serif" font-size="68" font-style="italic" font-weight="bold" fill="url(#gold)" stroke="#713b00" stroke-width="3" paint-order="stroke">Palavra</text>
+<circle cx="256" cy="256" r="248" fill="url(#gold)"/><circle cx="256" cy="256" r="237" fill="url(#bg)" stroke="#ffe98a" stroke-width="4"/>
+<path d="M256 38V194M206 88H306" stroke="#ffcf5b" stroke-width="30" stroke-linecap="square" filter="url(#glow)"/>
+<path d="M256 38V194M206 88H306" stroke="#512700" stroke-width="20"/>
+<path d="M80 190Q125 130 190 175L256 214L322 175Q387 130 432 190" fill="none" stroke="url(#gold)" stroke-width="10"/>
+<path d="M55 255Q150 207 256 256Q362 207 457 255L435 340Q340 304 256 354Q172 304 77 340Z" fill="#7a3e00" opacity=".6" filter="url(#shadow)"/>
+<path d="M55 242Q150 196 256 247Q362 196 457 242L435 326Q340 289 256 340Q172 289 77 326Z" fill="url(#page)" stroke="#a65b08" stroke-width="7"/>
+<path d="M256 247V340M73 252Q160 220 245 265M439 252Q352 220 267 265" fill="none" stroke="#b77b27" stroke-width="4"/>
+<path d="M256 321l-18 35 18-8 18 8z" fill="#c90018"/>
+<g fill="#6d5128" opacity=".7"><path d="M103 265h115M99 278h119M95 291h123M91 304h127M290 265h119M294 278h119M298 291h123M302 304h127" stroke="#8c6a36" stroke-width="2"/></g>
+<text x="256" y="394" text-anchor="middle" font-family="Georgia,serif" font-size="48" font-style="italic" font-weight="bold" fill="#fff" stroke="#0a1b38" stroke-width="2" paint-order="stroke">Conhecendo a</text>
+<text x="256" y="462" text-anchor="middle" font-family="Georgia,serif" font-size="76" font-style="italic" font-weight="bold" fill="url(#gold)" stroke="#6a3700" stroke-width="3" paint-order="stroke">Palavra</text>
+<path d="M104 476Q256 445 408 476" fill="none" stroke="url(#gold)" stroke-width="8"/>
 </svg>
