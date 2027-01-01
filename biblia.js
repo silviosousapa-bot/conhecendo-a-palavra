@@ -3,6 +3,7 @@ const books=[
 ];
 const bookSelect=document.querySelector("#bookSelect");
 const chapterSelect=document.querySelector("#chapterSelect");
+const verseSelect=document.querySelector("#verseSelect");
 const title=document.querySelector("#readingTitle");
 const reference=document.querySelector("#referenceText");
 const readingStatus=document.querySelector("#readingStatus");
@@ -506,11 +507,15 @@ async function loadChapter(){
    fragment.append(paragraph);
   });
   verseList.append(fragment);
+  verseSelect.replaceChildren();
+  const versePlaceholder=document.createElement("option");versePlaceholder.value="";versePlaceholder.textContent="Escolha o versículo";verseSelect.append(versePlaceholder);
+  data.verses.forEach(item=>{const option=document.createElement("option");option.value=String(item.verse);option.textContent=String(item.verse);verseSelect.append(option);});
   observeReadingProgress();
   readingStatus.textContent=data.verses.length+" versículos carregados.";
   if(restoringProgress){
    const saved=readBibleProgress();
    const targetVerse=incomingReferencePending?incomingVerse:(saved&&saved.book===bookSelect.value&&Number(saved.chapter)===chapter?Number(saved.verse)||1:1);
+   verseSelect.value=String(targetVerse);
    requestAnimationFrame(()=>restoreVersePosition(targetVerse));
    if(incomingReferencePending){saveBibleProgress(bookSelect.value,chapter,targetVerse);incomingReferencePending=false;}
    restoringProgress=false;
@@ -537,6 +542,10 @@ bookSelect.addEventListener("change",()=>{
 chapterSelect.addEventListener("change",()=>{
  saveBibleProgress(bookSelect.value,Number(chapterSelect.value),1);
  loadChapter();
+});
+verseSelect.addEventListener("change",()=>{
+ const verse=Number(verseSelect.value);
+ if(verse>0){saveBibleProgress(bookSelect.value,Number(chapterSelect.value),verse);restoreVersePosition(verse);}
 });
 const incomingBibleParams=new URLSearchParams(location.search);
 const incomingBook=incomingBibleParams.get("book");
