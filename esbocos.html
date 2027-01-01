@@ -184,4 +184,11 @@ function linkBibleReferences(){
 const grid=document.getElementById('outlineGrid'),search=document.getElementById('outlineSearch'),count=document.getElementById('outlineCount');
 function render(){const q=search.value.trim().toLocaleLowerCase('pt-BR');const filtered=outlines.filter(x=>(x[0]+' '+x[1]+' '+x[2]).toLocaleLowerCase('pt-BR').includes(q));count.textContent=filtered.length+' títulos recuperados de 100 planejados';grid.innerHTML=filtered.map(x=>'<article class="outline-card" id="esboco-'+x[0]+'"><span class="outline-number">ESBOÇO '+x[0]+'</span><div class="outline-category">'+x[2]+'</div><h3>'+x[1]+'</h3>'+(x[3]||'<p>Conteúdo completo aguardando recuperação do registro original.</p>')+'</article>').join('')||'<p>Nenhum esboço encontrado.</p>';linkBibleReferences();}
 search.addEventListener('input',render);render();
+try{
+ const savedScroll=sessionStorage.getItem("cp-outline-scroll");
+ if(savedScroll!==null){
+  sessionStorage.removeItem("cp-outline-scroll");
+  requestAnimationFrame(()=>window.scrollTo({top:Number(savedScroll)||0,behavior:"auto"}));
+ }
+}catch{}
 </script><script src="navigation.js"></script></body></html>
