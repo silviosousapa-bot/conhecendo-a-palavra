@@ -510,9 +510,9 @@ async function loadChapter(){
   readingStatus.textContent=data.verses.length+" versículos carregados.";
   if(restoringProgress){
    const saved=readBibleProgress();
-   if(saved&&saved.book===bookSelect.value&&Number(saved.chapter)===chapter){
-    requestAnimationFrame(()=>restoreVersePosition(Number(saved.verse)||1));
-   }
+   const targetVerse=incomingReferencePending?incomingVerse:(saved&&saved.book===bookSelect.value&&Number(saved.chapter)===chapter?Number(saved.verse)||1:1);
+   requestAnimationFrame(()=>restoreVersePosition(targetVerse));
+   if(incomingReferencePending){saveBibleProgress(bookSelect.value,chapter,targetVerse);incomingReferencePending=false;}
    restoringProgress=false;
   }
   preloadAdjacentChapters(bookIndex,chapter);
@@ -538,8 +538,22 @@ chapterSelect.addEventListener("change",()=>{
  saveBibleProgress(bookSelect.value,Number(chapterSelect.value),1);
  loadChapter();
 });
+const incomingBibleParams=new URLSearchParams(location.search);
+const incomingBook=incomingBibleParams.get("book");
+const incomingChapter=Number(incomingBibleParams.get("chapter"));
+const incomingVerse=Number(incomingBibleParams.get("verse"))||1;
+let incomingReferencePending=false;
+const incomingBookData=books.find(([name])=>name===incomingBook);
+if(incomingBookData&&Number.isInteger(incomingChapter)&&incomingChapter>=1&&incomingChapter<=incomingBookData[1]){
+ bookSelect.value=incomingBook;
+ restoringProgress=true;
+ incomingReferencePending=true;
+ chapterSelect.replaceChildren();
+ for(let i=1;i<=incomingBookData[1];i++){const option=document.createElement("option");option.value=String(i);option.textContent=String(i);chapterSelect.append(option);}
+ chapterSelect.value=String(incomingChapter);
+}
 const savedProgress=readBibleProgress();
-if(savedProgress&&books.some(([name])=>name===savedProgress.book)){
+if(!incomingReferencePending&&savedProgress&&books.some(([name])=>name===savedProgress.book)){
  bookSelect.value=savedProgress.book;
  const savedBook=books.find(([name])=>name===savedProgress.book);
  if(Number.isInteger(Number(savedProgress.chapter))&&Number(savedProgress.chapter)>=1&&Number(savedProgress.chapter)<=savedBook[1]){
@@ -550,3 +564,20 @@ if(savedProgress&&books.some(([name])=>name===savedProgress.book)){
  }
 }
 updateChapters();
+
+const returnLink=document.getElementById("returnToOutline");
+if(returnLink){
+ const params=new URLSearchParams(location.search);
+ const returnUrl=params.get("return"),outline=params.get("outline");
+ let stored=null;try{stored=JSON.parse(sessionStorage.getItem("cp-outline-return")||"null");}catch{}
+ if(returnUrl&&stored){
+  returnLink.hidden=false;
+  returnLink.addEventListener("click",event=>{
+   event.preventDefault();
+   const destination=new URL(returnUrl,location.href);
+   if(outline)destination.hash=outline;
+   try{sessionStorage.setItem("cp-outline-scroll",String(stored.scrollY||0));sessionStorage.removeItem("cp-outline-return");}catch{}
+   location.href=destination.href;
+  });
+ }
+}
