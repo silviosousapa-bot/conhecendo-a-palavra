@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101d3a">
+<meta name="description" content="Biblioteca de esboços para células do projeto Conhecendo a Palavra.">
+<title>Esboços para Células | Conhecendo a Palavra</title><link rel="stylesheet" href="styles.css">
+<style>
+.outline-note{background:#fff8e6;border:1px solid #ead7a0;border-radius:14px;padding:16px;margin:18px 0;color:#463715}
+.outline-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:22px}
+.outline-card{background:var(--card,#fff);border:1px solid var(--line,#e5e5e5);border-radius:14px;padding:18px}
+.outline-card h3{margin:8px 0;font-size:1.05rem}.outline-number{color:#087443;font-weight:700;font-size:.82rem}
+.outline-category{font-size:.78rem;color:var(--muted,#666);text-transform:uppercase;letter-spacing:.04em}
+.outline-search{width:100%;padding:14px;border:1px solid #c9cbd2;border-radius:12px;font:inherit}
+.outline-count{margin:14px 0;color:var(--muted,#555)}
+</style>
+</head><body>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark"><img src="assets/logo-conhecendo-a-palavra.svg" alt="Logo Conhecendo a Palavra"></span><span><strong>Conhecendo a Palavra</strong><small>Conheça. Aprenda. Viva.</small></span></a><a class="back-link" href="index.html">← Voltar ao início</a></header>
+<main>
+<section class="study-hero devotional-hero"><span class="eyebrow">MINISTÉRIO • CÉLULAS</span><h1>Esboços para Células</h1><p>Temas bíblicos organizados para apoiar reuniões, compartilhar a Palavra e fortalecer a comunhão.</p></section>
+<section class="study-library">
+<div class="outline-note"><strong>Acervo em recuperação</strong><p>Esta primeira publicação reúne os títulos que conseguimos confirmar nos registros e prints enviados. Os textos completos, orações e alguns títulos ainda precisam ser recuperados. Não completamos lacunas com conteúdo inventado.</p></div>
+<label class="study-search-label" for="outlineSearch">Buscar esboço</label><input class="outline-search" id="outlineSearch" type="search" placeholder="Digite número, tema ou palavra...">
+<p class="outline-count" id="outlineCount" aria-live="polite"></p><div class="outline-grid" id="outlineGrid"></div>
+</section></main>
+<footer><a class="footer-brand" href="index.html"><img src="assets/logo-conhecendo-a-palavra.svg" alt="Logo Conhecendo a Palavra"> Conhecendo a Palavra</a><p>Conheça. Aprenda. Viva.</p><small>Projeto em desenvolvimento.</small></footer>
+<script>
+const outlines=[
+[45,"Daniel — Fidelidade mesmo diante das provações.","Personagens bíblicos"],
+[46,"O Sermão do Monte e a verdadeira felicidade.","Ensinamentos de Jesus"],
+[47,"O bom samaritano: amar o próximo.","Ensinamentos de Jesus"],
+[48,"A parábola do filho pródigo.","Ensinamentos de Jesus"],
+[49,"Construindo a casa sobre a rocha.","Ensinamentos de Jesus"],
+[50,"Aprendendo a servir como Jesus.","Ensinamentos de Jesus"],
+[51,"Vivendo uma vida de santidade.","Vida cristã e santidade"],
+[52,"O perigo das más companhias.","Vida cristã e santidade"],
+[53,"A importância de vigiar e orar.","Vida cristã e santidade"],
+[54,"Vencendo o orgulho e a soberba.","Vida cristã e santidade"],
+[55,"Sendo fiel a Deus nas pequenas coisas.","Vida cristã e santidade"],
+[56,"A importância de viver em comunhão.","Igreja e comunhão"],
+[57,"A Igreja como corpo de Cristo.","Igreja e comunhão"],
+[58,"O poder da unidade entre os irmãos.","Igreja e comunhão"],
+[59,"Cuidando uns dos outros na fé.","Igreja e comunhão"],
+[60,"A importância de congregar e permanecer firme.","Igreja e comunhão"],
+[61,"Jesus transforma água em vinho.","Milagres de Jesus"],
+[63,"A multiplicação dos pães e peixes.","Milagres de Jesus"],
+[64,"Jesus cura o cego de nascença.","Milagres de Jesus"],
+[65,"A ressurreição de Lázaro.","Milagres de Jesus"],
+[66,"Maria — Uma vida de obediência a Deus.","Mulheres da Bíblia"],
+[67,"Ester — Coragem para cumprir um propósito.","Mulheres da Bíblia"],
+[68,"Rute — Fidelidade e lealdade.","Mulheres da Bíblia"],
+[69,"Ana — Uma mulher de oração.","Mulheres da Bíblia"],
+[70,"Débora — Coragem e liderança.","Mulheres da Bíblia"],
+[76,"Deus promete estar conosco — Sua presença nas dificuldades.","Promessas de Deus"],
+[77,"Deus promete dar sabedoria — Buscando direção.","Promessas de Deus"],
+[78,"Deus promete renovar nossas forças — Esperança para os cansados.","Promessas de Deus"],
+[79,"Deus promete perdoar — A graça que restaura.","Promessas de Deus"],
+[80,"Deus promete cuidar de nós — Confiança na provisão divina.","Promessas de Deus"],
+[81,"Revestidos da armadura de Deus — Efésios 6:10–18.","Batalha espiritual"],
+[82,"Resistindo às tentações — Mateus 4:1–11.","Batalha espiritual"],
+[83,"A importância da vigilância espiritual — 1 Pedro 5:8–9.","Batalha espiritual"],
+[84,"O poder da Palavra de Deus — Hebreus 4:12.","Batalha espiritual"],
+[85,"Permanecendo firmes na fé — 1 Coríntios 16:13.","Batalha espiritual"],
+[86,"A oração que aproxima de Deus — Tiago 4:8.","Vida de oração"],
+[87,"Oração com fé e perseverança — Lucas 18:1–8.","Vida de oração"],
+[88,"O exemplo de oração de Jesus — Lucas 5:15–16.","Vida de oração"],
+[89,"Orando uns pelos outros — Tiago 5:16.","Vida de oração"],
+[90,"Gratidão em todo tempo — 1 Tessalonicenses 5:16–18.","Vida de oração"],
+[91,"Sabedoria para viver — Provérbios e decisões.","Categoria a confirmar"],
+[92,"Fé em tempos difíceis — Confiança durante as provações.","Categoria a confirmar"],
+[93,"O fruto do Espírito — Uma vida transformada.","Categoria a confirmar"],
+[94,"Discipulado cristão — Seguindo os passos de Jesus.","Categoria a confirmar"],
+[95,"Mordomia cristã — Administrando bem o que Deus nos confia.","Categoria a confirmar"],
+[96,"Casamento e vida a dois.","Categoria a confirmar"],
+[97,"Solteiros e propósito de vida.","Categoria a confirmar"],
+[98,"Saúde emocional e cuidado espiritual.","Categoria a confirmar"],
+[99,"Trabalho e testemunho cristão.","Categoria a confirmar"],
+[100,"A volta de Jesus e a esperança cristã.","Categoria a confirmar"]
+];
+const grid=document.getElementById('outlineGrid'),search=document.getElementById('outlineSearch'),count=document.getElementById('outlineCount');
+function render(){const q=search.value.trim().toLocaleLowerCase('pt-BR');const filtered=outlines.filter(x=>(x[0]+' '+x[1]+' '+x[2]).toLocaleLowerCase('pt-BR').includes(q));count.textContent=filtered.length+' títulos recuperados de 100 planejados';grid.innerHTML=filtered.map(x=>'<article class="outline-card"><span class="outline-number">ESBOÇO '+x[0]+'</span><div class="outline-category">'+x[2]+'</div><h3>'+x[1]+'</h3><p>Conteúdo completo aguardando recuperação do registro original.</p></article>').join('')||'<p>Nenhum esboço encontrado.</p>'}
+search.addEventListener('input',render);render();
+</script><script src="navigation.js"></script></body></html>
