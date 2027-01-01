@@ -56,7 +56,17 @@ const outlines=[
 [28,"Um coração transformado por Deus.","Perdão e transformação"],
 [29,"Vencendo a mágoa e o ressentimento.","Perdão e transformação"],
 [30,"A graça que nos dá uma nova oportunidade.","Perdão e transformação"],
-[31,"Liderando com o coração de servo.","Liderança e serviço cristão"],
+[31,"Liderando com o coração de servo.","Liderança e serviço cristão",`
+<p><strong>Texto principal:</strong> Marcos 10:42–45</p>
+<p><strong>Objetivo:</strong> Ensinar que a verdadeira liderança cristã deve ser marcada pela humildade, pelo amor e pelo serviço.</p>
+<h4>Introdução</h4><p>No mundo, muitas pessoas desejam posições de destaque e autoridade. Jesus ensinou um caminho diferente: aquele que deseja ser grande deve aprender a servir.</p>
+<h4>1. A liderança cristã não deve ser baseada no orgulho</h4><p><strong>Leitura:</strong> Marcos 10:42–43.</p><ul><li>Não utilizar a autoridade para dominar.</li><li>Tratar as pessoas com respeito.</li><li>Liderar sem buscar superioridade.</li></ul>
+<h4>2. O verdadeiro líder serve às pessoas</h4><p><strong>Leitura:</strong> Marcos 10:44.</p><ul><li>Estar disposto a ajudar.</li><li>Valorizar cada pessoa.</li><li>Colocar as necessidades do próximo em consideração.</li></ul>
+<h4>3. Jesus é nosso maior exemplo de liderança</h4><p><strong>Leitura:</strong> Marcos 10:45.</p><ul><li>Jesus veio para servir.</li><li>Sua liderança foi marcada pelo amor.</li><li>Devemos seguir Seu exemplo.</li></ul>
+<h4>Perguntas para a célula</h4><ol><li>Qual é a diferença entre liderar e dominar?</li><li>Por que a humildade é importante na liderança?</li><li>Como podemos desenvolver um coração disposto a servir?</li></ol>
+<h4>Aplicação prática</h4><p>Durante esta semana, procure ajudar alguém sem esperar reconhecimento ou recompensa.</p>
+<h4>Conclusão</h4><p>Na liderança cristã, a grandeza não está em receber honras, mas em servir com amor e fidelidade.</p>
+<h4>Oração final</h4><p>Senhor, dá-nos um coração humilde e disposto a servir. Ensina-nos a liderar seguindo o exemplo de Jesus. Amém.</p>`],
 [32,"Servindo a Deus com os talentos que recebemos.","Liderança e serviço cristão"],
 [33,"A importância da humildade na vida cristã.","Liderança e serviço cristão"],
 [34,"Trabalhando juntos na obra de Deus.","Liderança e serviço cristão"],
@@ -128,6 +138,6 @@ const outlines=[
 [100,"A volta de Jesus e a esperança cristã.","Categoria a confirmar"]
 ];
 const grid=document.getElementById('outlineGrid'),search=document.getElementById('outlineSearch'),count=document.getElementById('outlineCount');
-function render(){const q=search.value.trim().toLocaleLowerCase('pt-BR');const filtered=outlines.filter(x=>(x[0]+' '+x[1]+' '+x[2]).toLocaleLowerCase('pt-BR').includes(q));count.textContent=filtered.length+' títulos recuperados de 100 planejados';grid.innerHTML=filtered.map(x=>'<article class="outline-card"><span class="outline-number">ESBOÇO '+x[0]+'</span><div class="outline-category">'+x[2]+'</div><h3>'+x[1]+'</h3><p>Conteúdo completo aguardando recuperação do registro original.</p></article>').join('')||'<p>Nenhum esboço encontrado.</p>'}
+function render(){const q=search.value.trim().toLocaleLowerCase('pt-BR');const filtered=outlines.filter(x=>(x[0]+' '+x[1]+' '+x[2]).toLocaleLowerCase('pt-BR').includes(q));count.textContent=filtered.length+' títulos recuperados de 100 planejados';grid.innerHTML=filtered.map(x=>'<article class="outline-card"><span class="outline-number">ESBOÇO '+x[0]+'</span><div class="outline-category">'+x[2]+'</div><h3>'+x[1]+'</h3>'+(x[3]||'<p>Conteúdo completo aguardando recuperação do registro original.</p>')+'</article>').join('')||'<p>Nenhum esboço encontrado.</p>'}
 search.addEventListener('input',render);render();
 </script><script src="navigation.js"></script></body></html>
