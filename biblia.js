@@ -596,3 +596,52 @@ if(returnLink){
   });
  }
 }
+
+/* Ferramentas pessoais por versículo: copiar, anotar, destacar e compartilhar. */
+const VERSE_TOOLS_KEY="conhecendo-palavra-verse-tools-v1";
+function readVerseTools(){try{return JSON.parse(localStorage.getItem(VERSE_TOOLS_KEY)||"{}");}catch{return {};}}
+function writeVerseTools(data){try{localStorage.setItem(VERSE_TOOLS_KEY,JSON.stringify(data));return true;}catch{return false;}}
+function verseToolId(verse){return bookSelect.value+"|"+Number(chapterSelect.value)+"|"+Number(verse);}
+function verseToolText(paragraph){return paragraph.querySelector("span")?.textContent?.trim()||"";}
+function applyVersePersonalization(){
+ const saved=readVerseTools();
+ verseList.querySelectorAll(".bible-verse").forEach(paragraph=>{
+  const data=saved[verseToolId(paragraph.dataset.verse)]||{};
+  paragraph.classList.toggle("personal-highlight-yellow",data.color==="yellow");
+  paragraph.classList.toggle("personal-highlight-blue",data.color==="blue");
+  paragraph.classList.toggle("personal-highlight-green",data.color==="green");
+  paragraph.classList.toggle("personal-highlight-pink",data.color==="pink");
+  paragraph.classList.toggle("has-personal-note",Boolean(data.note));
+  paragraph.title=data.note?"Você tem uma observação salva neste versículo. Toque para abrir as opções.":"Toque para copiar, anotar, destacar ou compartilhar.";
+ });
+}
+function showVerseTools(paragraph){
+ document.querySelector("#verseToolsPanel")?.remove();
+ const verse=Number(paragraph.dataset.verse),id=verseToolId(verse),saved=readVerseTools(),entry=saved[id]||{};
+ const panel=document.createElement("section");panel.id="verseToolsPanel";panel.className="verse-tools-panel";panel.setAttribute("aria-label","Opções do versículo");
+ const heading=document.createElement("strong");heading.textContent=bookSelect.value+" "+chapterSelect.value+":"+verse;panel.append(heading);
+ const actions=document.createElement("div");actions.className="verse-tools-actions";
+ function action(label,fn){const button=document.createElement("button");button.type="button";button.textContent=label;button.addEventListener("click",fn);actions.append(button);}
+ const fullText=bookSelect.value+" "+chapterSelect.value+":"+verse+" — "+verseToolText(paragraph);
+ action("Copiar texto",async()=>{try{await navigator.clipboard.writeText(fullText);status("Versículo copiado.");}catch{const field=document.createElement("textarea");field.value=fullText;panel.append(field);field.select();try{document.execCommand("copy");status("Versículo copiado.");}catch{status("Não foi possível copiar automaticamente.");}field.remove();}});
+ action("Compartilhar",async()=>{try{if(navigator.share)await navigator.share({title:"Conhecendo a Palavra",text:fullText});else{await navigator.clipboard.writeText(fullText);status("Texto copiado para compartilhar.");}}catch(error){if(error.name!=="AbortError")status("Não foi possível compartilhar.");}});
+ action(entry.note?"Editar observação":"Adicionar observação",()=>showNoteEditor(panel,id,entry.note||""));
+ action("Remover destaque",()=>{const all=readVerseTools();if(all[id])delete all[id].color;if(all[id]&&!all[id].note)delete all[id];writeVerseTools(all);applyVersePersonalization();showVerseTools(paragraph);});
+ const colors=document.createElement("div");colors.className="verse-highlight-colors";const colorLabel=document.createElement("span");colorLabel.textContent="Destacar:";colors.append(colorLabel);
+ [["yellow","Amarelo"],["blue","Azul"],["green","Verde"],["pink","Rosa"]].forEach(([value,label])=>{const button=document.createElement("button");button.type="button";button.textContent=label;button.setAttribute("aria-label","Destacar de "+label.toLowerCase());button.addEventListener("click",()=>{const all=readVerseTools();all[id]={...(all[id]||{}),color:value};writeVerseTools(all);applyVersePersonalization();showVerseTools(paragraph);});colors.append(button);});
+ panel.append(actions,colors);
+ if(entry.note){const note=document.createElement("p");note.className="verse-saved-note";note.textContent="Sua observação: "+entry.note;panel.append(note);}
+ const close=document.createElement("button");close.type="button";close.className="verse-tools-close";close.textContent="Fechar";close.addEventListener("click",()=>panel.remove());panel.append(close);
+ paragraph.insertAdjacentElement("afterend",panel);
+}
+function showNoteEditor(panel,id,note){
+ panel.querySelector(".verse-note-editor")?.remove();
+ const editor=document.createElement("div");editor.className="verse-note-editor";
+ const label=document.createElement("label");label.textContent="Sua observação";label.htmlFor="versePersonalNote";
+ const textarea=document.createElement("textarea");textarea.id="versePersonalNote";textarea.rows=3;textarea.maxLength=3000;textarea.placeholder="Escreva aqui o que você aprendeu ou deseja lembrar...";textarea.value=note;
+ const save=document.createElement("button");save.type="button";save.textContent="Salvar observação";save.addEventListener("click",()=>{const all=readVerseTools();all[id]={...(all[id]||{}),note:textarea.value.trim()};if(!all[id].note&&!all[id].color)delete all[id];if(!writeVerseTools(all)){status("Não foi possível salvar. Verifique o espaço disponível no dispositivo.");return;}applyVersePersonalization();const p=verseList.querySelector('[data-verse="'+id.split("|").pop()+'"]');if(p)showVerseTools(p);});
+ const remove=document.createElement("button");remove.type="button";remove.textContent="Excluir observação";remove.addEventListener("click",()=>{const all=readVerseTools();if(all[id])delete all[id].note;if(all[id]&&!all[id].color)delete all[id];writeVerseTools(all);applyVersePersonalization();const p=verseList.querySelector('[data-verse="'+id.split("|").pop()+'"]');if(p)showVerseTools(p);});
+ editor.append(label,textarea,save,remove);panel.append(editor);textarea.focus();
+}
+function status(message){readingStatus.textContent=message;}
+verseList.addEventListener("click",event=>{const paragraph=event.target.closest(".bible-verse");if(!paragraph)return;showVerseTools(paragraph);});
