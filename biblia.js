@@ -579,15 +579,19 @@ updateChapters();
 const returnLink=document.getElementById("returnToOutline");
 if(returnLink){
  const params=new URLSearchParams(location.search);
- const returnUrl=params.get("return"),outline=params.get("outline");
- let stored=null;try{stored=JSON.parse(sessionStorage.getItem("cp-outline-return")||"null");}catch{}
+ const returnUrl=params.get("return"),outline=params.get("outline"),source=params.get("source");
+ let stored=null;try{stored=JSON.parse(sessionStorage.getItem(source==="content"?"cp-bible-return":"cp-outline-return")||"null");}catch{}
  if(returnUrl&&stored){
   returnLink.hidden=false;
+  if(source==="content")returnLink.textContent="← Voltar ao conteúdo";
   returnLink.addEventListener("click",event=>{
    event.preventDefault();
    const destination=new URL(returnUrl,location.href);
    if(outline)destination.hash=outline;
-   try{sessionStorage.setItem("cp-outline-scroll",String(stored.scrollY||0));sessionStorage.removeItem("cp-outline-return");}catch{}
+   try{
+    if(source==="content"){sessionStorage.setItem("cp-bible-scroll",String(stored.scrollY||0));sessionStorage.removeItem("cp-bible-return");}
+    else{sessionStorage.setItem("cp-outline-scroll",String(stored.scrollY||0));sessionStorage.removeItem("cp-outline-return");}
+   }catch{}
    location.href=destination.href;
   });
  }
