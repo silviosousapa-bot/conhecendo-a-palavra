@@ -509,6 +509,7 @@ async function loadChapter(){
    fragment.append(paragraph);
   });
   verseList.append(fragment);
+  applyVersePersonalization();
   verseSelect.replaceChildren();
   const versePlaceholder=document.createElement("option");versePlaceholder.value="";versePlaceholder.textContent="Escolha o versículo";verseSelect.append(versePlaceholder);
   data.verses.forEach(item=>{const option=document.createElement("option");option.value=String(item.verse);option.textContent=String(item.verse);verseSelect.append(option);});
