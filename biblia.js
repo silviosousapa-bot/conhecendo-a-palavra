@@ -461,7 +461,9 @@ function updateChapters(){
  const selected=books.find(([name])=>name===bookSelect.value);
  chapterSelect.replaceChildren();
  for(let i=1;i<=selected[1];i++){const option=document.createElement("option");option.value=String(i);option.textContent=String(i);chapterSelect.append(option);}
- if(restoringProgress&&!incomingReferencePending){
+ if(incomingReferencePending){
+  chapterSelect.value=String(incomingChapter);
+ }else if(restoringProgress){
   const saved=readBibleProgress();
   if(saved&&saved.book===bookSelect.value&&Number(saved.chapter)>=1&&Number(saved.chapter)<=selected[1]){
    chapterSelect.value=String(saved.chapter);
